@@ -46,7 +46,7 @@
 
 ## What Is PixiJS?
 
-PixiJS is an advanced, open-source 2D rendering engine designed for creating stunning visual experiences on the web. Built on WebGL and optionally WebGPU, it enables developers to craft high-performance, visually rich applications that run seamlessly across all devices and platforms. Whether you're building games, interactive ads, educational content, or data visualizations, PixiJS makes it easy to bring your creative vision to life.
+PixiJS is an advanced, open-source 2D and 3D engine for making games and other interactive content on the web. Built on WebGL and optionally WebGPU, it enables developers to craft high-performance, visually rich applications that run seamlessly across all devices and platforms. Whether you're building games, interactive ads, educational content, or data visualizations, PixiJS makes it easy to bring your creative vision to life.
 
 ## What Makes PixiJS Special
 
