@@ -49,7 +49,7 @@ export default function HeroSection({ next }: { next: BandSurface }) {
       logo={<Logo3D />}
       title={
         <>
-          Build{' '}
+          The fastest{' '}
           <span
             data-accent-group=""
             data-dimension="3d"
@@ -61,9 +61,10 @@ export default function HeroSection({ next }: { next: BandSurface }) {
             </span>
             <Squiggle stretch />
           </span>{' '}
-          scenes with the API you already know
+          engine for the web
         </>
       }
+      lede={HERO.lede}
       actions={
         <>
           <MagneticButton to={GUIDES} arrow>

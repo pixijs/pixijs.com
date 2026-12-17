@@ -667,7 +667,7 @@ export default function LLMsPage() {
             head={[
               '# PixiJS 3D',
               '',
-              '> @pixi/3d is a 3D extension for PixiJS…',
+              '> @pixi/3d is the fastest 3D renderer for the web…',
               '',
               '## getting-started',
               '- [Introduction](…/getting-started.html.md): …',

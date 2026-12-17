@@ -35,13 +35,13 @@ const TOPICS: Topic[] = [
     id: 'basics',
     icon: 'sparkles',
     title: 'The basics',
-    text: "What PixiJS is, and what it isn't.",
+    text: 'What PixiJS is, and what you can build with it.',
     questions: [
       {
         question: 'What is PixiJS for?',
         answer: (
           <p>
-            Everything! PixiJS is a rendering library for rich, interactive graphics, cross-platform apps and games. You
+            Everything! PixiJS is a 2D and 3D engine for games, cross-platform apps and rich, interactive graphics. You
             don&apos;t have to learn the WebGPU or WebGL APIs, or deal with browser and device compatibility. Killer
             performance makes your content better, and the clean API makes it faster to build.
           </p>
@@ -51,9 +51,11 @@ const TOPICS: Topic[] = [
         question: 'Is PixiJS a game engine?',
         answer: (
           <p>
-            No. PixiJS is what we&apos;ve come to think of as a &quot;creation engine&quot;. At its core, PixiJS moves
-            things around on screen as quickly and efficiently as possible. It just so happens that&apos;s brilliant for
-            making games.
+            Yes. PixiJS is a 2D and 3D engine that&apos;s well suited to making games. It gives you the fastest renderer
+            for the web, with a scene graph, asset loading, animation, particles, mouse and touch input and a game loop.
+            Add sound, UI and layout from <Link to="/8.x/guides/getting-started/ecosystem">our own libraries</Link>, and
+            plug in any physics engine you like. We call it a &quot;creation engine&quot; because people build far more
+            than games with it.
           </p>
         ),
       },

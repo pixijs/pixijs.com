@@ -8,6 +8,7 @@ import type { Tile } from '../TileGrid';
 /** Copy and data for `/3d` (section 8.6). Code samples are checked against `@pixi/3d` 0.1.0-beta.3 and pixi.js 8.23 */
 
 export const HERO = {
+  lede: 'PixiJS 3D batches meshes into instanced draw calls and culls them for you, on WebGPU or WebGL2. Build a scene one mesh at a time and it stays fast.',
   install: 'npm install @pixi/3d',
 };
 
@@ -59,7 +60,7 @@ app.ticker.add(() => face.render(app.renderer));`,
   },
 ];
 
-export const PARITY = { eyebrow: 'NOTHING NEW TO LEARN', title: 'The same easy-to-use API.', cards: CARDS };
+export const PARITY = { eyebrow: 'BUILT ON PIXIJS', title: 'The same easy-to-use API.', cards: CARDS };
 
 /**
  * The tour's code: each tab is its scene in miniature, at most 20 lines of 50 characters, which is what the code
@@ -182,17 +183,6 @@ const TOUR_TABS: StageTab[] = [
     },
   },
   {
-    id: 'texture',
-    label: '2D on 3D',
-    chip: CHIP,
-    code: CODE_TEXTURE,
-    ariaLabel: 'A cube turns in 3D with a live 2D scene of hopping bunnies and a monster on its faces.',
-    tag: 'CONTAINERTEXTURE · MATERIAL3D',
-    pkg: '3d',
-    hint: { fine: 'Click the cube.', coarse: 'Tap the cube.' },
-    poster: poster('texture'),
-  },
-  {
     id: 'billboards',
     label: 'Billboards',
     chip: CHIP,
@@ -214,6 +204,17 @@ const TOUR_TABS: StageTab[] = [
     pkg: '3d',
     hint: { fine: 'Hover a cube and click to spin it.', coarse: 'Tap a cube to spin it.' },
     poster: poster('picking'),
+  },
+  {
+    id: 'texture',
+    label: '2D on 3D',
+    chip: CHIP,
+    code: CODE_TEXTURE,
+    ariaLabel: 'A cube turns in 3D with a live 2D scene of hopping bunnies and a monster on its faces.',
+    tag: 'CONTAINERTEXTURE · MATERIAL3D',
+    pkg: '3d',
+    hint: { fine: 'Click the cube.', coarse: 'Tap the cube.' },
+    poster: poster('texture'),
   },
 ];
 
@@ -239,6 +240,11 @@ const TILES: Tile[] = [
     credit: 'ToyCar by Guido Odendahl and Eric Chadwick, CC0',
   },
   {
+    title: 'Batching & culling',
+    text: 'Meshes that share a geometry and a material draw together in instanced calls, and culling is on by default. `BatchedMesh3D` draws 100,000 copies in a few dozen calls.',
+    icon: 'layers',
+  },
+  {
     title: 'Lights & shadows',
     text: 'Directional, point, spot and ambient lights, up to 32 per view, with soft PCF shadows and cascades.',
     icon: 'sun',
@@ -257,11 +263,6 @@ const TILES: Tile[] = [
     title: 'Particles',
     text: 'Fire, smoke, sparks and flipbooks from one options object, with `ParticleSystem3D`.',
     icon: 'sparkles',
-  },
-  {
-    title: 'Instancing',
-    text: '`BatchedMesh3D` draws thousands of copies, culled on the GPU under WebGPU.',
-    icon: 'layers',
   },
   {
     title: 'Cameras',
@@ -293,8 +294,8 @@ export interface GalleryItem {
 }
 
 const GALLERY_PICKS: [name: string, shape: ClayShapeName, blurb: string][] = [
-  ['post_tilt-shift', 'pyramid-pink', 'A clay town that reads as a miniature, sharp in one band of depth.'],
   ['instancing_batched-mesh', 'cube-violet', 'Up to 100,000 clay shapes in a few dozen draw calls.'],
+  ['post_tilt-shift', 'pyramid-pink', 'A clay town that reads as a miniature, sharp in one band of depth.'],
   ['materials_toon', 'torus-cyan', 'Banded shading, a rim light and ink outlines.'],
   ['start_model-viewer', 'capsule-rose', 'Drop in a .glb or .gltf file to see your own model.'],
   ['particles_flipbook', 'sphere-pink', 'Flipbook fire and smoke from three particle systems.'],
@@ -315,6 +316,6 @@ export const GALLERY = {
 };
 
 export const CLOSING = {
-  title: 'Bring your stage into the third dimension.',
-  lede: 'Start from the app you already have. Add a View3D and see what happens.',
+  title: 'Your first 3D scene is a minute away.',
+  lede: 'Install it, add a View3D to the stage and load a model.',
 };

@@ -32,6 +32,17 @@ export const FEATURES: Feature[] = [
     copy: 'Tint any object and use the Photoshop-style blend modes that designers already know.',
   },
   {
+    icon: 'refresh-cw',
+    title: 'Game loop',
+    copy: 'The built-in ticker runs your update code every frame. Use delta time for smooth movement, choose what updates first and cap the frame rate.',
+  },
+  {
+    icon: 'film',
+    title: 'Animation',
+    badge: '+ SKINNING',
+    copy: 'Play spritesheet animations frame by frame. 3D models play their skinned and morph-target clips, and you can blend one clip into another.',
+  },
+  {
     icon: 'package',
     title: 'Asset loader',
     badge: '+ glTF',

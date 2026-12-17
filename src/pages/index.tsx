@@ -23,7 +23,7 @@ import type { Pillar } from '@site/src/components/Home/Pillars';
 const PILLARS: Pillar[] = [
   {
     title: 'Fast',
-    copy: "PixiJS is built for speed. It's the fastest 2D renderer there is, and PixiJS 3D batches meshes into instanced draw calls.",
+    copy: "PixiJS is built for speed. It's the fastest renderer for the web in 2D, and PixiJS 3D brings that speed to 3D.",
   },
   {
     title: 'Flexible',
@@ -41,7 +41,7 @@ export default function Home() {
   return (
     <HomePage
       title="PixiJS | The HTML5 Creation Engine, now in 2D and 3D"
-      description="Create beautiful games, apps and interactive content with PixiJS, the fastest 2D WebGPU or WebGL renderer, now with a 3D engine on the same stage."
+      description="PixiJS is a 2D and 3D engine for the web, with the fastest WebGPU and WebGL renderer. Use it to make games, apps and other interactive content."
     >
       <Hero
         field={field}
@@ -73,12 +73,15 @@ export default function Home() {
           className={styles.head}
           eyebrow="PICK A DIMENSION"
           title="2D, 3D or both."
-          lede="PixiJS 3D is an extension, not a fork. It renders inside your 2D app, so you can add it to a project you already have."
+          lede="Both are built for speed and draw on one stage, so an app can use either one or both."
           id="dimension-title"
         />
         <PackageCards />
       </Band>
-      <Band next="bg-alt" wave="a" labelledBy="features-title">
+      <Band next="bg-alt" wave="a" labelledBy="ecosystem-title">
+        <Ecosystem />
+      </Band>
+      <Band surface="bg-alt" glow next="bg" wave="c" labelledBy="features-title">
         <SectionHead
           className={styles.head}
           title="PixiJS features"
@@ -87,9 +90,6 @@ export default function Home() {
           id="features-title"
         />
         <FeatureList items={FEATURES} />
-      </Band>
-      <Band surface="bg-alt" glow next="bg" wave="c" labelledBy="ecosystem-title">
-        <Ecosystem />
       </Band>
       <Band next="bg-alt" wave="b" labelledBy="showcase-title">
         <ShowcaseStrip />

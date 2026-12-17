@@ -9,16 +9,25 @@ import Still from '../Still';
 
 import type { CSSProperties } from 'react';
 
+const ORDER = Object.keys(ECOSYSTEM);
+const PACKAGES = [...ECOSYSTEM_PACKAGES].sort((a, b) => ORDER.indexOf(a.token) - ORDER.indexOf(b.token));
+
 /**
- * The packages around the renderer, from the same list as the rail, each with the line that installs it. One with a
- * still leads the grid from its corner; phones swipe through them in a row.
+ * The packages to combine with PixiJS, the rail's list in the order of `ECOSYSTEM`, each with the line that
+ * installs it. One with a still leads the grid from its corner; phones swipe through them in a row.
  */
 export default function Ecosystem() {
   return (
     <>
-      <SectionHead className={styles.head} eyebrow="ECOSYSTEM" title="More than a renderer." id="ecosystem-title" />
+      <SectionHead
+        className={styles.head}
+        eyebrow="ECOSYSTEM"
+        title="Build your games and apps with our tools."
+        lede="PixiJS is the engine. Combine these packages with it to pack your art, animate characters, build menus and add sound and effects."
+        id="ecosystem-title"
+      />
       <ul className={styles.ecosystem}>
-        {ECOSYSTEM_PACKAGES.map(({ label, token, href }) => {
+        {PACKAGES.map(({ label, token, href }) => {
           const { text, install, still } = ECOSYSTEM[token];
 
           return (

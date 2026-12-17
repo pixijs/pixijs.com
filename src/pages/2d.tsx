@@ -17,7 +17,7 @@ export default function Home2D() {
   return (
     <HomePage
       title="PixiJS 2D | The HTML5 Creation Engine"
-      description="PixiJS draws sprites, text, graphics and filters in one scene graph on WebGPU or WebGL. Guides, tutorials, examples and the API for the 2D engine."
+      description="PixiJS is a 2D engine for making games, apps and other interactive content on the web. It draws sprites, text, graphics and filters in one scene graph on WebGPU or WebGL."
     >
       <style dangerouslySetInnerHTML={{ __html: TWO_D_CSS }} />
       <NebulonHero

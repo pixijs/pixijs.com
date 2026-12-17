@@ -228,7 +228,7 @@ export default function PackageCards() {
       <PackageCard
         def={packages['3d']}
         visual="3d"
-        copy="It adds meshes, PBR materials, lights, shadows and glTF models to the same scene graph as your sprites."
+        copy="The fastest 3D engine for the web. It batches and culls meshes for you, and draws glTF models, PBR materials, lights and shadows on WebGPU or WebGL2."
       />
     </div>
   );
