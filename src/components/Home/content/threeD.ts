@@ -297,7 +297,7 @@ const GALLERY_PICKS: [name: string, shape: ClayShapeName, blurb: string][] = [
   ['instancing_batched-mesh', 'cube-violet', 'Up to 100,000 clay shapes in a few dozen draw calls.'],
   ['post_tilt-shift', 'pyramid-pink', 'A clay town that reads as a miniature, sharp in one band of depth.'],
   ['materials_toon', 'torus-cyan', 'Banded shading, a rim light and ink outlines.'],
-  ['start_model-viewer', 'capsule-rose', 'Drop in a .glb or .gltf file to see your own model.'],
+  ['game_racing', 'capsule-rose', 'A racing game with skid marks, smoke and a 2D lap timer over the track.'],
   ['particles_flipbook', 'sphere-pink', 'Flipbook fire and smoke from three particle systems.'],
   ['2d3d_container-texture', 'cube-pink', 'A live 2D scene on the screen of a swivelling clay monitor.'],
 ];

@@ -1,6 +1,6 @@
 ---
 title: Introducing PixiJS 3D
-description: PixiJS 3D is in open beta. PixiJS is now a full 2D engine and a full 3D engine at once. It drops into the app you already have with one new View3D, and it's fast by default.
+description: PixiJS 3D is in open beta. PixiJS is now a full 2D engine and a full 3D engine at once. Both share one stage, and both are fast by default.
 slug: pixi-3d-open-beta
 image: /images/blog/covers/pixi-3d-open-beta.jpg
 authors: zyie
@@ -58,7 +58,7 @@ If you already build with PixiJS, add one `View3D` to your project and you're in
 
 ---
 
-## A new dimension for the project you already have
+## 2D and 3D on one stage
 
 You don't port anything, and you don't run a second engine next to PixiJS. A 3D scene is a display object. Load a model, build a `View3D` from it, and add it to the stage:
 
@@ -72,7 +72,7 @@ const view3d = View3D.from(source);
 app.stage.addChild(view3d);
 ```
 
-The view layers with everything else you draw, so you choose how much 3D you want. Keep your regular 2D workflow and drop in a 3D element where it helps, like a spinning trophy in a menu or a character in a shop screen. Or make one `View3D` fill the screen, build a whole 3D game inside it, and put your UI over the top as a regular 2D container.
+The view layers with everything else you draw. Make one `View3D` fill the screen, build a whole 3D game inside it, and put your UI over the top as a regular 2D container. Or keep a 2D game and give it 3D where it counts, like a character in a shop screen.
 
 Everything in between works too. Filters and masks work on a 3D view. 3D objects take the same pointer events as sprites. glTF models load through `Assets`. Your 2D can follow your 3D, like a health bar over a character.
 
@@ -302,7 +302,7 @@ We've built this site's 3D pages, Nightward, Mach 2, and every one of those exam
 
 Before today, PixiJS 3D ran as a closed beta. Our testers sent in over 30 bug reports and feature requests, and most of them made it into this release. A few were memorable. Blender exports crashed the glTF loader, and on some Android phones the shaders asked for more uniforms than WebGL2 allows, so the scene drew as a very fast, very empty screen. Thank you to everyone who poked at it and told us what broke.
 
-Now it's your turn, and the job is mostly fun. Build a game. Put a spinning trophy in your menu. Drop a 3D teapot into a 2D app for no reason at all. When something breaks, confuses you, or has a name you'd change, tell us. The API can still change, so now is when your feedback makes the biggest difference. Once we've worked through it, we'll release 1.0.
+Now it's your turn, and the job is mostly fun. Build a 3D game, or a 2D one with 3D in it. When something breaks, confuses you, or has a name you'd change, tell us. The API can still change, so now is when your feedback makes the biggest difference. Once we've worked through it, we'll release 1.0.
 
 - Found a bug? [Open an issue](https://github.com/pixijs/3d/issues).
 - Have an idea or an opinion on the API? Post it in [GitHub Discussions](https://github.com/pixijs/3d/discussions).
@@ -312,11 +312,11 @@ Now it's your turn, and the job is mostly fun. Build a game. Put a spinning trop
 
 ## PixiJS, now in three dimensions
 
-PixiJS 3D is the biggest addition to PixiJS since v8.
+PixiJS 3D is our biggest release since v8.
 
 So many of you build with PixiJS, and seeing what you make is the reason PixiJS 3D exists. Thank you.
 
-Now go and add a `View3D` to something.
+Now go and build something in 3D.
 
 - Start with the [quick start](/3d/guides/getting-started/quick-start), the [examples](/3d/examples), or a [tutorial](/3d/tutorials)
 - See our 3D experiments on [Good Stuff](https://goodstuff.pixijs.io), with more on the way

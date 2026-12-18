@@ -86,7 +86,7 @@ export default function Home() {
           className={styles.head}
           title="PixiJS features"
           underline
-          lede="Everything that made PixiJS fast in 2D, now in 3D too."
+          lede="Everything that makes PixiJS fast, in 2D and 3D."
           id="features-title"
         />
         <FeatureList items={FEATURES} />
@@ -95,7 +95,7 @@ export default function Home() {
         <ShowcaseStrip />
       </Band>
       <Band surface="bg-alt" next="bg" wave="a" labelledBy="closing-title">
-        <ClosingCta lede="PixiJS is fast, easy to learn and used in production worldwide. It has rendered 2D since 2013 and now renders 3D too." />
+        <ClosingCta lede="PixiJS is fast, easy to learn and used in production worldwide. It has rendered 2D since 2013 and now has a full 3D engine." />
       </Band>
       <Band labelledBy="sponsors-title">
         <Sponsors />

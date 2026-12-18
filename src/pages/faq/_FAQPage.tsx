@@ -72,8 +72,8 @@ const TOPICS: Topic[] = [
         question: 'Can PixiJS do 3D?',
         answer: (
           <p>
-            Yes. <Link to="/3d">PixiJS 3D</Link> adds meshes, lights, PBR materials and glTF models to the same stage
-            you use for 2D.
+            Yes. <Link to="/3d">PixiJS 3D</Link> is a full 3D engine, with meshes, lights, shadows, PBR materials and
+            glTF models, on the same stage as 2D.
           </p>
         ),
       },

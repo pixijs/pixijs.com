@@ -165,7 +165,7 @@ export const POSTER_SHAPES: PosterShape[] = [
     shape: 'capsule-rose',
     wide: [27, 82, 6.3],
     mid: [69, wave(0.3), 5.7],
-    narrow: [5, 31, 8],
+    narrow: [5, 24, 8],
     depth: 0.1,
   },
   {
