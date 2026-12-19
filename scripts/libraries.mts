@@ -205,6 +205,7 @@ export const LIBRARIES: Record<PackageId, Library> = {
       '__docs__/concepts/view3d.md': 'concepts/view3d',
       '__docs__/concepts/scene-graph.md': 'concepts/scene-graph',
       '__docs__/concepts/rendering.md': 'concepts/rendering',
+      '__docs__/concepts/pipes.md': 'concepts/pipes',
       '__docs__/concepts/webgl-and-webgpu.md': 'concepts/webgl-and-webgpu',
       '__docs__/concepts/performance.md': 'concepts/performance',
       '__docs__/concepts/resources.md': 'concepts/resources',

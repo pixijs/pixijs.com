@@ -5,7 +5,7 @@ import type { ClayShapeName } from '@site/src/components/ui/Clay';
 import type { StageDemoProps, StageTab } from '../StageDemo';
 import type { Tile } from '../TileGrid';
 
-/** Copy and data for `/3d` (section 8.6). Code samples are checked against `@pixi/3d` 0.1.0-beta.3 and pixi.js 8.23 */
+/** Copy and data for `/3d` (section 8.6). Code samples are checked against `@pixi/3d` 0.2.0 and pixi.js 8.24 */
 
 export const HERO = {
   lede: 'PixiJS 3D batches meshes into instanced draw calls and culls them for you, on WebGPU or WebGL2. Build a scene one mesh at a time and it stays fast.',
@@ -251,7 +251,7 @@ const TILES: Tile[] = [
   },
   {
     title: 'Post-processing',
-    text: 'Bloom, SSAO, FXAA, tilt-shift and outlines, from `@pixi/3d/extras`.',
+    text: 'Bloom, SSAO, FXAA, depth of field and outlines, from `@pixi/3d/extras`.',
     icon: 'blend',
   },
   {
