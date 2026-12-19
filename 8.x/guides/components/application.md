@@ -1,6 +1,6 @@
 # Application
 
-The [`Application`](https://pixijs.download/v8.23.0/docs/app.Application.html) class is the starting point for most PixiJS projects. It sets up a renderer, creates a scene graph, and runs a frame loop so you can focus on building your game or visualization. It supports WebGL, WebGPU, and Canvas2D through async initialization.
+The [`Application`](https://pixijs.download/v8.24.0/docs/app.Application.html) class is the starting point for most PixiJS projects. It sets up a renderer, creates a scene graph, and runs a frame loop so you can focus on building your game or visualization. It supports WebGL, WebGPU, and Canvas2D through async initialization.
 
 ## Creating an application
 
@@ -35,7 +35,7 @@ app.stage.addChild(sprite);
 
 ### Automatic updates
 
-By default, the [`TickerPlugin`](https://pixijs.download/v8.23.0/docs/app.TickerPlugin.html) handles the rendering loop:
+By default, the [`TickerPlugin`](https://pixijs.download/v8.24.0/docs/app.TickerPlugin.html) handles the rendering loop:
 
 ```ts
 import { Application, Ticker } from 'pixi.js';
@@ -65,7 +65,7 @@ app.ticker.addOnce(() => {
 
 ### Responsive design
 
-The [`ResizePlugin`](https://pixijs.download/v8.23.0/docs/app.ResizePlugin.html) enables automatic resizing to fit different containers or the window:
+The [`ResizePlugin`](https://pixijs.download/v8.24.0/docs/app.ResizePlugin.html) enables automatic resizing to fit different containers or the window:
 
 ```ts
 // Auto-resize to window
@@ -106,6 +106,7 @@ The `.init()` method accepts a `Partial<ApplicationOptions>` object:
 | `context`                | `WebGL2RenderingContext \| null`    | `null`      | User-supplied rendering context (WebGL).                                                                           |
 | `depth`                  | `boolean`                           | -           | Enable a depth buffer in the main view. Always `true` for WebGL.                                                   |
 | `transient`              | `boolean`                           | `false`     | _(WebGPU only, with `antialias`)_ Discard the canvas's multisample depth/stencil buffer at the end of each pass, and its colour buffer on GPUs that aren't tile-based (tile-based GPUs already discard colour). Only for apps that never reopen the canvas pass while still needing depth or stencil: no filters or masks popping back onto it, no render with `clear: false`. |
+| `tileBasedGpu`           | `boolean`                           | `undefined` | _(WebGPU only)_ Overrides whether PixiJS treats the GPU as tile-based for antialiased targets. Unset, it's judged from `adapter.info.vendor`. |
 | `format`                 | `TEXTURE_FORMATS`                   | -           | _(WebGPU only)_ Canvas format: `bgra8unorm`, `rgba8unorm` or `rgba16float`. Defaults to the browser's preferred format, as the other 8-bit format can cost an extra full-screen copy every frame. Use `rgba16float` for an HDR canvas. |
 | `height`                 | `number`                            | `600`       | Height of the renderer in pixels.                                                                                  |
 | `width`                  | `number`                            | `800`       | Width of the renderer in pixels.                                                                                   |
@@ -244,13 +245,13 @@ await app.init({
 
 ## API reference
 
-- [`Application`](https://pixijs.download/v8.23.0/docs/app.Application.html)
-- [`ApplicationOptions`](https://pixijs.download/v8.23.0/docs/app.ApplicationOptions.html)
-  - [`AutoDetectOptions`](https://pixijs.download/v8.23.0/docs/rendering.AutoDetectOptions.html)
-  - [`WebGLOptions`](https://pixijs.download/v8.23.0/docs/rendering.WebGLOptions.html)
-  - [`WebGPUOptions`](https://pixijs.download/v8.23.0/docs/rendering.WebGPUOptions.html)
-  - [`CanvasOptions`](https://pixijs.download/v8.23.0/docs/rendering.CanvasOptions.html)
-  - [`SharedRendererOptions`](https://pixijs.download/v8.23.0/docs/rendering.SharedRendererOptions.html)
-- [`TickerPlugin`](https://pixijs.download/v8.23.0/docs/app.TickerPlugin.html)
-- [`ResizePlugin`](https://pixijs.download/v8.23.0/docs/app.ResizePlugin.html)
-- [`CullerPlugin`](https://pixijs.download/v8.23.0/docs/app.CullerPlugin.html)
+- [`Application`](https://pixijs.download/v8.24.0/docs/app.Application.html)
+- [`ApplicationOptions`](https://pixijs.download/v8.24.0/docs/app.ApplicationOptions.html)
+  - [`AutoDetectOptions`](https://pixijs.download/v8.24.0/docs/rendering.AutoDetectOptions.html)
+  - [`WebGLOptions`](https://pixijs.download/v8.24.0/docs/rendering.WebGLOptions.html)
+  - [`WebGPUOptions`](https://pixijs.download/v8.24.0/docs/rendering.WebGPUOptions.html)
+  - [`CanvasOptions`](https://pixijs.download/v8.24.0/docs/rendering.CanvasOptions.html)
+  - [`SharedRendererOptions`](https://pixijs.download/v8.24.0/docs/rendering.SharedRendererOptions.html)
+- [`TickerPlugin`](https://pixijs.download/v8.24.0/docs/app.TickerPlugin.html)
+- [`ResizePlugin`](https://pixijs.download/v8.24.0/docs/app.ResizePlugin.html)
+- [`CullerPlugin`](https://pixijs.download/v8.24.0/docs/app.CullerPlugin.html)

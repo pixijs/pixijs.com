@@ -2,10 +2,11 @@
  * `BatchedMesh3D`: one scene node that draws up to 100,000 clay shapes in a few dozen draw calls
  *
  * A batch holds a fixed number of slots, `size`, with no scene node per shape. A slot is a geometry, a material, a
- * matrix and the passes that draw it. Slots that share a geometry and a shader draw as one instanced draw, so on
- * WebGL seven shapes in eight clay colours cost seven draws a pass at any size. WebGPU's opaque pass draws each colour
- * on its own, 56 draws, and its shadow pass seven. `setVisibleAt` hides a slot and keeps the rest of it. To move many slots a frame you write their matrices straight into `matrices.data`, then say which changed: here
- * a band runs round the ring, lifting the slots it passes and setting them back down.
+ * matrix and the passes that draw it. Slots that share a geometry and a material draw as one instanced draw, so seven
+ * shapes in eight clay colours cost 56 draws in the opaque pass at any size. The shadow pass binds no colours, so it
+ * costs seven. `setVisibleAt` hides a slot and keeps the rest of it. To move many slots a frame you write their
+ * matrices straight into `matrices.data`, then say which changed: here a band runs round the ring, lifting the slots it
+ * passes and setting them back down.
  *
  * Controls: drag to orbit; the pane builds the batch again at another size, hides a share of its slots, sets every
  * slot's shape, colour and passes, and reads the draws they cost. The inset shows a patch of the ring up close. URL
@@ -75,10 +76,9 @@ stage.shadowOverFloor(
 );
 app.stage.addChild(view3d);
 
-// Every clay colour is the same material class with different values, so all eight share one shader, and on WebGL a
-// slot's colour never splits a draw. WebGPU's opaque pass binds each colour on its own, one draw per shape and colour
-// until a shape's colours would pass 16 and merge. A different material class, alpha mode or render state splits a
-// draw on both.
+// Every clay colour is the same material class with different values, so all eight share one shader. The opaque pass
+// still binds each colour on its own: one draw per shape and colour, until a shape's colours would pass 16 and merge.
+// A different material class, alpha mode or render state always splits a draw.
 const geometries = CLAY_SHAPES.map((shape) => clayGeometry(shape, 'low'));
 const materials = CLAY_COLORS.map((color) => clayMaterial(color));
 const settings = {
@@ -139,8 +139,8 @@ function useColors(count) {
     swarm.setMaterialAt(i, materials[colorIndexOf(layout, i, count)]);
 }
 
-// `setPassesAt` moves a slot in or out of each pass's draws and rebuilds its shader when it joins one, so it's for
-// set-up and switches like this one, not every frame.
+// `setPassesAt` moves a slot in or out of each pass's draws, so it's for set-up and switches like this one, not every
+// frame.
 function usePasses(passes) {
   for (let i = 0; i < swarm.size; i++) swarm.setPassesAt(i, passes);
 }
@@ -210,7 +210,6 @@ const pane = new ThemePane({ title: 'BatchedMesh3D', stage });
 createControls({
   pane,
   settings,
-  webgpu: app.renderer.name === 'webgpu',
   resize,
   showShare,
   useShapes,

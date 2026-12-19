@@ -1,9 +1,10 @@
 /**
  * Thousands of meshes in a handful of draw calls, and the culling that skips what the camera can't see
  *
- * Plain `Mesh3D`s that share a geometry and a kind of material batch into instanced draws on their own, so 2,000 clay
- * pieces in seven shapes take seven draws on WebGL, whatever their colour. WebGPU draws each colour of a shape on its
- * own until a shape has more than 16. Each frame the view's `cull` skips the meshes outside the camera's view, on the
+ * Plain `Mesh3D`s that share a geometry and a kind of material batch into instanced draws on their own. Each colour of
+ * a shape is a draw of its own, so 2,000 clay pieces in seven shapes and eight colours take 56 draws. A shape whose
+ * colours would need more than 16 draws is one draw instead.
+ * Each frame the view's `cull` skips the meshes outside the camera's view, on the
  * GPU on WebGPU (mostly on the CPU in Safari and iOS) and on the CPU on WebGL. `cullFrustum` borrows a second camera's
  * view, the scout's, so you can watch the cull from outside: as the scout sweeps round the disc, a piece it can't see
  * leaves only its floor dot. `RenderGraphDebugger` counts the draws and the pieces that survive the cull.
@@ -82,8 +83,8 @@ app.stage.addChild(view3d);
 
 // The field. Nothing here asks for batching: meshes that share a geometry and a kind of material (the same material
 // class and render state, such as `alphaMode` and `doubleSided`, so the same shader) land in one instanced run on
-// their own. On WebGL colour doesn't split the run's one draw, since each mesh's material values travel with it per
-// instance. WebGPU draws a run a material at a time, binding each one's own group, and merges it only past 16.
+// their own. A run draws once per material. Past 16 draws it becomes one draw, and each mesh's material values travel
+// with it per instance.
 const field = [];
 const settings = {
   count: 2000,
@@ -179,7 +180,7 @@ function readFrame() {
   for (const pass of frame.batches[0].passes) {
     if (pass.name !== 'opaque') continue;
     for (const draw of pass.draws) {
-      // The debugger runs a GPU cull's test again on the CPU for a forward pass, so the count is never null here.
+      // The debugger runs a GPU cull's test again on the CPU for a shaded pass, so the count is never null here.
       if (pieceGeometries.has(draw.geometryIds[0]))
         counts.drawn += draw.drawnInstanceCount ?? 0;
     }

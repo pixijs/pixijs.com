@@ -68,5 +68,5 @@ fancy.style.addOverride('text-decoration: underline');
 
 ## API reference
 
-- [`HTMLText`](https://pixijs.download/v8.23.0/docs/scene.HTMLText.html)
-- [`HTMLTextStyle`](https://pixijs.download/v8.23.0/docs/text.HTMLTextStyle.html)
+- [`HTMLText`](https://pixijs.download/v8.24.0/docs/scene.HTMLText.html)
+- [`HTMLTextStyle`](https://pixijs.download/v8.24.0/docs/text.HTMLTextStyle.html)

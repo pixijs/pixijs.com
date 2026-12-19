@@ -97,9 +97,9 @@ Each character needs space in the atlas texture. For CJK, Arabic, or emoji-heavy
 
 ## API reference
 
-- [`BitmapText`](https://pixijs.download/v8.23.0/docs/scene.BitmapText.html)
-- [`BitmapFont`](https://pixijs.download/v8.23.0/docs/text.BitmapFont.html)
-- [`Assets`](https://pixijs.download/v8.23.0/docs/assets.Assets.html)
-- [`TextStyle`](https://pixijs.download/v8.23.0/docs/text.TextStyle.html)
-- [`FillStyle`](https://pixijs.download/v8.23.0/docs/scene.FillStyle.html)
-- [`StrokeStyle`](https://pixijs.download/v8.23.0/docs/scene.StrokeStyle.html)
+- [`BitmapText`](https://pixijs.download/v8.24.0/docs/scene.BitmapText.html)
+- [`BitmapFont`](https://pixijs.download/v8.24.0/docs/text.BitmapFont.html)
+- [`Assets`](https://pixijs.download/v8.24.0/docs/assets.Assets.html)
+- [`TextStyle`](https://pixijs.download/v8.24.0/docs/text.TextStyle.html)
+- [`FillStyle`](https://pixijs.download/v8.24.0/docs/scene.FillStyle.html)
+- [`StrokeStyle`](https://pixijs.download/v8.24.0/docs/scene.StrokeStyle.html)

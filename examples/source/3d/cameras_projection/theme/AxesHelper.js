@@ -17,7 +17,7 @@ import { helperGeometry } from './helpers';
 
 const ORIGIN = { x: 0, y: 0, z: 0 };
 
-/** A node's own axes as x, y and z arrows and an origin dot; seven draws on WebGPU, three on WebGL */
+/** A node's own axes as x, y and z arrows and an origin dot; seven draws */
 export class AxesHelper extends Helper {
   xAxis;
   yAxis;

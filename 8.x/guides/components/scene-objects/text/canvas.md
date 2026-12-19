@@ -67,7 +67,7 @@ const myText = new Text({
 });
 
 // change resolution
-myText.resolution = 1; // Reset to default
+myText.resolution = 1; // Use a fixed resolution of 1.
 ```
 
 ## Mipmaps
@@ -122,7 +122,7 @@ Below is a list of properties you can pass in the `data` object when loading a f
 
 ## API reference
 
-- [`Text`](https://pixijs.download/v8.23.0/docs/scene.Text.html)
-- [`TextStyle`](https://pixijs.download/v8.23.0/docs/text.TextStyle.html)
-- [`FillStyle`](https://pixijs.download/v8.23.0/docs/scene.FillStyle.html)
-- [`StrokeStyle`](https://pixijs.download/v8.23.0/docs/scene.StrokeStyle.html)
+- [`Text`](https://pixijs.download/v8.24.0/docs/scene.Text.html)
+- [`TextStyle`](https://pixijs.download/v8.24.0/docs/text.TextStyle.html)
+- [`FillStyle`](https://pixijs.download/v8.24.0/docs/scene.FillStyle.html)
+- [`StrokeStyle`](https://pixijs.download/v8.24.0/docs/scene.StrokeStyle.html)

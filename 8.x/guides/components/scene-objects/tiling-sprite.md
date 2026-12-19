@@ -79,5 +79,5 @@ app.ticker.add(() => {
 
 ## API reference
 
-- [`TilingSprite`](https://pixijs.download/v8.23.0/docs/scene.TilingSprite.html)
-- [`Texture`](https://pixijs.download/v8.23.0/docs/rendering.Texture.html)
+- [`TilingSprite`](https://pixijs.download/v8.24.0/docs/scene.TilingSprite.html)
+- [`Texture`](https://pixijs.download/v8.24.0/docs/rendering.Texture.html)

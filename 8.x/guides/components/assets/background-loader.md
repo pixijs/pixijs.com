@@ -59,5 +59,5 @@ const resources = await Assets.loadBundle('game-screen'); // instant if already 
 
 ## API reference
 
-- [`Assets`](https://pixijs.download/v8.23.0/docs/assets.Assets.html)
-- [`BackgroundLoader`](https://pixijs.download/v8.23.0/docs/assets.BackgroundLoader.html)
+- [`Assets`](https://pixijs.download/v8.24.0/docs/assets.Assets.html)
+- [`BackgroundLoader`](https://pixijs.download/v8.24.0/docs/assets.BackgroundLoader.html)

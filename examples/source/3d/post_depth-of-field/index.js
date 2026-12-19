@@ -1,20 +1,20 @@
 /**
- * Depth of field: a post effect of your own keeps one camera depth sharp and blurs what's nearer or farther
+ * Depth of field: `DepthOfFieldEffect` keeps one camera depth sharp and blurs what's nearer or farther, as a lens does
  *
- * `DepthOfFieldEffect` is a `PostEffect` that reads each pixel's view-space depth with `viewPos(uv)` and blurs by
- * sampling a coarser level of its mipmapped input (`inputMips`). The sharp band is a plane `focusDistance` in front
- * of the camera, so the floor at the same depth as the shape in focus stays sharp too. Each pixel picks its blur from
- * its own depth, which is cheap but wrong at silhouettes: the blur round a sharp shape smears its colour outwards,
- * and a blurred shape in front of the sharp band stops dead at it, since a sharp pixel never reads its neighbours.
- * `TiltShiftEffect` in `@pixi/3d/extras` weighs its taps by depth, so sharp edges don't smear and a blurred
- * foreground still spreads over what's behind it.
+ * The effect reads the scene's depth and gives every pixel a blur radius from its distance to `focusDistance`: none
+ * within `focusRange`, growing over `focusFalloff` to `maxBlur`. The sharp zone is a plane facing the camera, so the
+ * floor at the shape's depth stays sharp with it. Sharp edges stay sharp against the blur behind them, and a blurred
+ * shape in front spreads over what's behind it. `quality` picks 48 taps a pixel, or 16 at half resolution; `'auto'`
+ * takes the second on a phone. `debug` paints the zones instead of blurring.
  *
- * Controls: tap a shape to focus on it; drag to orbit; the pane picks the focus, sets a manual distance, widens the
- * band, sets the blur and shows the focus mask. URL flags: `?theme=light|dark`, `?renderer=webgl|webgpu`.
+ * Controls: tap a shape to focus on it; drag to orbit; the pane picks the focus, sets a manual distance, shapes the
+ * sharp zone and the blur, picks the quality and shows the zones. URL flags: `?theme=light|dark`,
+ * `?renderer=webgl|webgpu`.
  */
 
 import { Mesh3D, Vector3, View3D } from '@pixi/3d';
-import { OrbitCamera } from '@pixi/3d/extras';
+import { DepthOfFieldEffect, OrbitCamera } from '@pixi/3d/extras';
+
 import { Application } from 'pixi.js';
 
 import { rendererPreference } from './getPreference';
@@ -25,12 +25,11 @@ import { THEMES, themeFromUrl } from './theme/palette';
 import { clayGeometry } from './theme/shapes';
 import { ThemePane } from './theme/ThemePane';
 import { ThemeStage } from './theme/ThemeStage';
-import { DepthOfFieldEffect } from './DepthOfFieldEffect';
 
 /** Fits the three shapes across a portrait screen without changing their relative depths */
 const FIT_ASPECT = 0.9;
 /** The blur at full strength, in CSS pixels: enough to soften a shape without losing it */
-const BLUR_RADIUS = 20;
+const MAX_BLUR = 16;
 /** The most blur the pane allows, in CSS pixels */
 const BLUR_RANGE = 32;
 /** The focus list's value for focusing at the manual distance instead of on a shape */
@@ -51,9 +50,11 @@ await app.init({
 });
 loading.progress(0.2);
 
-// blurRadius counts device pixels, so it's scaled to look the same on a 2× screen.
-const depthOfField = new DepthOfFieldEffect({
-  blurRadius: BLUR_RADIUS * app.renderer.resolution,
+// maxBlur counts physical pixels, so it's scaled to look the same on a 2× screen. The default quality is 'auto'.
+let depthOfField = new DepthOfFieldEffect({
+  focusRange: 0.65,
+  focusFalloff: 0.65,
+  maxBlur: MAX_BLUR * app.renderer.resolution,
 });
 const view3d = new View3D({ autoResize: true, passes: [depthOfField] });
 const stage = new ThemeStage(view3d, { theme, fog: { near: 22, far: 48 } });
@@ -102,7 +103,11 @@ const orbit = new OrbitCamera({
 
 fitPortrait({ renderer: app.renderer, orbit, stage, minAspect: FIT_ASPECT });
 
-const settings = { focusOn: 1, manualDistance: 13 };
+const settings = {
+  focusOn: 1,
+  manualDistance: 13,
+  quality: 'auto',
+};
 const pane = new ThemePane({ title: 'Depth of field', stage });
 const focusRow = pane.addBinding(settings, 'focusOn', {
   label: 'Focus on',
@@ -131,21 +136,60 @@ manualRow.on('change', () => {
   focusRow.refresh();
 });
 
-const folder = pane.addFolder({ title: 'DepthOfFieldEffect' });
+let folder = addEffectRows();
 
-folder.addBinding(depthOfField, 'enabled');
-folder.addBinding(depthOfField, 'focusDistance', {
-  readonly: true,
-  interval: 300,
-  format: (v) => v.toFixed(1),
-});
-folder.addBinding(depthOfField, 'focusRange', { min: 0.1, max: 3, step: 0.05 });
-folder.addBinding(depthOfField, 'blurRadius', {
-  min: 0,
-  max: BLUR_RANGE * app.renderer.resolution,
-  step: 1,
-});
-folder.addBinding(depthOfField, 'showFocus');
+/** The effect's own rows, bound to whichever effect is in the view */
+function addEffectRows() {
+  const rows = pane.addFolder({ title: 'DepthOfFieldEffect' });
+
+  rows
+    .addBinding(settings, 'quality', {
+      options: { auto: 'auto', high: 'high', low: 'low' },
+    })
+    .on('change', () => replaceEffect());
+  rows.addBinding(depthOfField, 'focusDistance', {
+    readonly: true,
+    interval: 300,
+    format: (v) => v.toFixed(1),
+  });
+  rows.addBinding(depthOfField, 'focusRange', { min: 0, max: 3, step: 0.05 });
+  rows.addBinding(depthOfField, 'focusFalloff', {
+    min: 0.1,
+    max: 6,
+    step: 0.05,
+  });
+  rows.addBinding(depthOfField, 'maxBlur', {
+    min: 0,
+    max: BLUR_RANGE * app.renderer.resolution,
+    step: 1,
+  });
+  rows.addBinding(depthOfField, 'debug');
+
+  return rows;
+}
+
+/**
+ * Swaps in an effect at the picked quality with the same settings: quality is fixed at construction, and replacing
+ * `passes` rebuilds the view's render graph once, which is fine for a pane row
+ */
+function replaceEffect() {
+  const { focusDistance, focusRange, focusFalloff, maxBlur, debug } =
+    depthOfField;
+  const next = new DepthOfFieldEffect({
+    focusDistance,
+    focusRange,
+    focusFalloff,
+    maxBlur,
+    debug,
+    quality: settings.quality,
+  });
+
+  view3d.passes = [next];
+  depthOfField.destroy();
+  depthOfField = next;
+  folder.dispose();
+  folder = addEffectRows();
+}
 
 shapes.forEach((shape, i) =>
   shape.on('pointertap', () => {

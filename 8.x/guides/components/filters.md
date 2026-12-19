@@ -29,11 +29,11 @@ PixiJS ships with five built-in filters:
 
 | Filter | Purpose |
 | --- | --- |
-| [`AlphaFilter`](https://pixijs.download/v8.23.0/docs/filters.AlphaFilter.html) | Applies uniform transparency |
-| [`BlurFilter`](https://pixijs.download/v8.23.0/docs/filters.BlurFilter.html) | Gaussian blur |
-| [`ColorMatrixFilter`](https://pixijs.download/v8.23.0/docs/filters.ColorMatrixFilter.html) | Color transformations via a 5x4 matrix |
-| [`DisplacementFilter`](https://pixijs.download/v8.23.0/docs/filters.DisplacementFilter.html) | Distorts using a displacement map texture |
-| [`NoiseFilter`](https://pixijs.download/v8.23.0/docs/filters.NoiseFilter.html) | Adds random noise for a grainy look |
+| [`AlphaFilter`](https://pixijs.download/v8.24.0/docs/filters.AlphaFilter.html) | Applies uniform transparency |
+| [`BlurFilter`](https://pixijs.download/v8.24.0/docs/filters.BlurFilter.html) | Gaussian blur |
+| [`ColorMatrixFilter`](https://pixijs.download/v8.24.0/docs/filters.ColorMatrixFilter.html) | Color transformations via a 5x4 matrix |
+| [`DisplacementFilter`](https://pixijs.download/v8.24.0/docs/filters.DisplacementFilter.html) | Distorts using a displacement map texture |
+| [`NoiseFilter`](https://pixijs.download/v8.24.0/docs/filters.NoiseFilter.html) | Adds random noise for a grainy look |
 
 ### AlphaFilter
 
@@ -113,27 +113,27 @@ Available blend modes after importing:
 
 | Blend mode string | Class |
 | --- | --- |
-| `'color'` | [`ColorBlend`](https://pixijs.download/v8.23.0/docs/filters.ColorBlend.html) |
-| `'color-burn'` | [`ColorBurnBlend`](https://pixijs.download/v8.23.0/docs/filters.ColorBurnBlend.html) |
-| `'color-dodge'` | [`ColorDodgeBlend`](https://pixijs.download/v8.23.0/docs/filters.ColorDodgeBlend.html) |
-| `'darken'` | [`DarkenBlend`](https://pixijs.download/v8.23.0/docs/filters.DarkenBlend.html) |
-| `'difference'` | [`DifferenceBlend`](https://pixijs.download/v8.23.0/docs/filters.DifferenceBlend.html) |
-| `'divide'` | [`DivideBlend`](https://pixijs.download/v8.23.0/docs/filters.DivideBlend.html) |
-| `'exclusion'` | [`ExclusionBlend`](https://pixijs.download/v8.23.0/docs/filters.ExclusionBlend.html) |
-| `'hard-light'` | [`HardLightBlend`](https://pixijs.download/v8.23.0/docs/filters.HardLightBlend.html) |
-| `'hard-mix'` | [`HardMixBlend`](https://pixijs.download/v8.23.0/docs/filters.HardMixBlend.html) |
-| `'lighten'` | [`LightenBlend`](https://pixijs.download/v8.23.0/docs/filters.LightenBlend.html) |
-| `'linear-burn'` | [`LinearBurnBlend`](https://pixijs.download/v8.23.0/docs/filters.LinearBurnBlend.html) |
-| `'linear-dodge'` | [`LinearDodgeBlend`](https://pixijs.download/v8.23.0/docs/filters.LinearDodgeBlend.html) |
-| `'linear-light'` | [`LinearLightBlend`](https://pixijs.download/v8.23.0/docs/filters.LinearLightBlend.html) |
-| `'luminosity'` | [`LuminosityBlend`](https://pixijs.download/v8.23.0/docs/filters.LuminosityBlend.html) |
-| `'negation'` | [`NegationBlend`](https://pixijs.download/v8.23.0/docs/filters.NegationBlend.html) |
-| `'overlay'` | [`OverlayBlend`](https://pixijs.download/v8.23.0/docs/filters.OverlayBlend.html) |
-| `'pin-light'` | [`PinLightBlend`](https://pixijs.download/v8.23.0/docs/filters.PinLightBlend.html) |
-| `'saturation'` | [`SaturationBlend`](https://pixijs.download/v8.23.0/docs/filters.SaturationBlend.html) |
-| `'soft-light'` | [`SoftLightBlend`](https://pixijs.download/v8.23.0/docs/filters.SoftLightBlend.html) |
-| `'subtract'` | [`SubtractBlend`](https://pixijs.download/v8.23.0/docs/filters.SubtractBlend.html) |
-| `'vivid-light'` | [`VividLightBlend`](https://pixijs.download/v8.23.0/docs/filters.VividLightBlend.html) |
+| `'color'` | [`ColorBlend`](https://pixijs.download/v8.24.0/docs/filters.ColorBlend.html) |
+| `'color-burn'` | [`ColorBurnBlend`](https://pixijs.download/v8.24.0/docs/filters.ColorBurnBlend.html) |
+| `'color-dodge'` | [`ColorDodgeBlend`](https://pixijs.download/v8.24.0/docs/filters.ColorDodgeBlend.html) |
+| `'darken'` | [`DarkenBlend`](https://pixijs.download/v8.24.0/docs/filters.DarkenBlend.html) |
+| `'difference'` | [`DifferenceBlend`](https://pixijs.download/v8.24.0/docs/filters.DifferenceBlend.html) |
+| `'divide'` | [`DivideBlend`](https://pixijs.download/v8.24.0/docs/filters.DivideBlend.html) |
+| `'exclusion'` | [`ExclusionBlend`](https://pixijs.download/v8.24.0/docs/filters.ExclusionBlend.html) |
+| `'hard-light'` | [`HardLightBlend`](https://pixijs.download/v8.24.0/docs/filters.HardLightBlend.html) |
+| `'hard-mix'` | [`HardMixBlend`](https://pixijs.download/v8.24.0/docs/filters.HardMixBlend.html) |
+| `'lighten'` | [`LightenBlend`](https://pixijs.download/v8.24.0/docs/filters.LightenBlend.html) |
+| `'linear-burn'` | [`LinearBurnBlend`](https://pixijs.download/v8.24.0/docs/filters.LinearBurnBlend.html) |
+| `'linear-dodge'` | [`LinearDodgeBlend`](https://pixijs.download/v8.24.0/docs/filters.LinearDodgeBlend.html) |
+| `'linear-light'` | [`LinearLightBlend`](https://pixijs.download/v8.24.0/docs/filters.LinearLightBlend.html) |
+| `'luminosity'` | [`LuminosityBlend`](https://pixijs.download/v8.24.0/docs/filters.LuminosityBlend.html) |
+| `'negation'` | [`NegationBlend`](https://pixijs.download/v8.24.0/docs/filters.NegationBlend.html) |
+| `'overlay'` | [`OverlayBlend`](https://pixijs.download/v8.24.0/docs/filters.OverlayBlend.html) |
+| `'pin-light'` | [`PinLightBlend`](https://pixijs.download/v8.24.0/docs/filters.PinLightBlend.html) |
+| `'saturation'` | [`SaturationBlend`](https://pixijs.download/v8.24.0/docs/filters.SaturationBlend.html) |
+| `'soft-light'` | [`SoftLightBlend`](https://pixijs.download/v8.24.0/docs/filters.SoftLightBlend.html) |
+| `'subtract'` | [`SubtractBlend`](https://pixijs.download/v8.24.0/docs/filters.SubtractBlend.html) |
+| `'vivid-light'` | [`VividLightBlend`](https://pixijs.download/v8.24.0/docs/filters.VividLightBlend.html) |
 
 ### Resolution on high-DPI renderers
 
@@ -325,10 +325,10 @@ sprite2.filters = [sharedBlur];
 
 ## API reference
 
-- [`Filter`](https://pixijs.download/v8.23.0/docs/filters.Filter.html) - Base filter class
-- [`FilterSystem`](https://pixijs.download/v8.23.0/docs/rendering.FilterSystem.html) - Rendering system for filters
-- [`AlphaFilter`](https://pixijs.download/v8.23.0/docs/filters.AlphaFilter.html) - Transparency filter
-- [`BlurFilter`](https://pixijs.download/v8.23.0/docs/filters.BlurFilter.html) - Gaussian blur filter
-- [`ColorMatrixFilter`](https://pixijs.download/v8.23.0/docs/filters.ColorMatrixFilter.html) - Color transformation filter
-- [`DisplacementFilter`](https://pixijs.download/v8.23.0/docs/filters.DisplacementFilter.html) - Displacement map filter
-- [`NoiseFilter`](https://pixijs.download/v8.23.0/docs/filters.NoiseFilter.html) - Noise filter
+- [`Filter`](https://pixijs.download/v8.24.0/docs/filters.Filter.html) - Base filter class
+- [`FilterSystem`](https://pixijs.download/v8.24.0/docs/rendering.FilterSystem.html) - Rendering system for filters
+- [`AlphaFilter`](https://pixijs.download/v8.24.0/docs/filters.AlphaFilter.html) - Transparency filter
+- [`BlurFilter`](https://pixijs.download/v8.24.0/docs/filters.BlurFilter.html) - Gaussian blur filter
+- [`ColorMatrixFilter`](https://pixijs.download/v8.24.0/docs/filters.ColorMatrixFilter.html) - Color transformation filter
+- [`DisplacementFilter`](https://pixijs.download/v8.24.0/docs/filters.DisplacementFilter.html) - Displacement map filter
+- [`NoiseFilter`](https://pixijs.download/v8.24.0/docs/filters.NoiseFilter.html) - Noise filter

@@ -32,25 +32,25 @@ const mirrorBit = {
   },
   gpu: {
     header: /* wgsl */ `
-fn mirrorUV(worldPos: vec3<f32>) -> vec2<f32> {
+fn mirrorScreenUV(worldPos: vec3<f32>) -> vec2<f32> {
   let clip = camera.uViewProjectionMatrix * vec4<f32>(worldPos, 1.0);
   return clip.xy / clip.w * 0.5 + 0.5;
 }
 `,
     fragment: {
-      material: /* wgsl */ `albedo *= decodeFrame(sampleMirror(mirrorUV(input.vPosition)).rgb)
+      material: /* wgsl */ `albedo *= decodeFrame(sampleMirror(mirrorScreenUV(input.vPosition)).rgb)
   * inputTint(material.baseColor, material.displayBaseColor).rgb;`,
     },
   },
   gl: {
     header: /* glsl */ `
-vec2 mirrorUV(vec3 worldPos) {
+vec2 mirrorScreenUV(vec3 worldPos) {
   vec4 clip = uViewProjectionMatrix * vec4(worldPos, 1.0);
   return clip.xy / clip.w * 0.5 + 0.5;
 }
 `,
     fragment: {
-      material: /* glsl */ `albedo *= decodeFrame(sampleMirror(mirrorUV(vPosition)).rgb)
+      material: /* glsl */ `albedo *= decodeFrame(sampleMirror(mirrorScreenUV(vPosition)).rgb)
   * inputTint(material.baseColor, material.displayBaseColor).rgb;`,
     },
   },

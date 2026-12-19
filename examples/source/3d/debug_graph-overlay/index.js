@@ -5,9 +5,9 @@
  * A frame is a list of render passes run in order, and each scene pass keeps its draw calls from frame to frame.
  * Moving or hiding a mesh reuses them. Adding or removing one, swapping its material or making it see-through repacks
  * them: the draws stay and only their ranges move. A mesh of a kind no draw has gets a draw of its own at the end,
- * and about a second later the pass rebuilds to sort it in. Each capture says which, and why. On WebGL, meshes that
- * share a geometry and a shader share one draw, as the twin shares the sphere's; WebGPU gives each material its own
- * draw until a run of them would pass 16.
+ * and about a second later the pass rebuilds to sort it in. Each capture says which, and why. Meshes that share a
+ * geometry and a shader draw once per material, as the sphere and its twin do. A run that would pass 16 draws is one
+ * draw instead.
  *
  * Controls: drag to orbit; on the overlay, press Record, change the scene, press Stop, then drag the frame slider
  * through the recorded frames. `‹ Change` and `Change ›` jump only between frames that rebuilt draws or recorded a
@@ -88,8 +88,8 @@ const shapes = createShapes(view3d);
 const { sphere, puck, octahedron } = shapes;
 // Meshes can share a draw when they share a geometry and their materials share a shader. Two clay colours do; a
 // see-through clay or another material class doesn't. So the twin, a pink sphere on the sphere's geometry, draws in
-// the sphere's draw in the shadow pass, which binds no material, and on WebGL in the opaque pass too. WebGPU gives it
-// a draw of its own there, as it does each material until a run of them would pass 16.
+// the sphere's draw in the shadow pass, which binds no material. The opaque pass gives it a draw of its own, as it
+// does each material until a run of them would pass 16.
 const twin = new Mesh3D({
   geometry: sphere.geometry,
   material: clayMaterial('pink'),

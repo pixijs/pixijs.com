@@ -70,6 +70,7 @@ const xrayBuild = { stage: 'afterOpaque', color: BRAND.sky };
 function createXRayPass({ stage, color }) {
   return new MeshPass({
     name: 'xray',
+    level: 'shape',
     stage,
     description:
       'Draws its members in one flat colour, through whatever is in front.',

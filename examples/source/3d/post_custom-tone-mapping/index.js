@@ -15,9 +15,9 @@
 
 import {
   BackgroundPass,
-  ForwardRenderPass,
   Material3D,
   RenderGraph,
+  ShadedRenderPass,
   View3D,
 } from '@pixi/3d';
 
@@ -60,7 +60,7 @@ function createDisplayGraph(effect, renderer, options) {
 
   graph.addPass(new BackgroundPass({ renderer }));
   graph.addPass(
-    new ForwardRenderPass({ renderer, name: 'opaque', sort: 'key' }),
+    new ShadedRenderPass({ renderer, name: 'opaque', sort: 'key' }),
   );
   effect.build(graph, {
     renderer,

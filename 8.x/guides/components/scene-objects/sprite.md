@@ -48,6 +48,6 @@ Setting `width` recalculates `scale.x`, and vice versa. They're two views of the
 
 ## API reference
 
-- [`Sprite`](https://pixijs.download/v8.23.0/docs/scene.Sprite.html)
-- [`Texture`](https://pixijs.download/v8.23.0/docs/rendering.Texture.html)
-- [`Assets`](https://pixijs.download/v8.23.0/docs/assets.Assets.html)
+- [`Sprite`](https://pixijs.download/v8.24.0/docs/scene.Sprite.html)
+- [`Texture`](https://pixijs.download/v8.24.0/docs/rendering.Texture.html)
+- [`Assets`](https://pixijs.download/v8.24.0/docs/assets.Assets.html)

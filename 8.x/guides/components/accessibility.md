@@ -10,7 +10,7 @@ These overlay elements:
 - Use `aria-live` and `aria-label` where appropriate
 
 > [!IMPORTANT]
-> The [`AccessibilitySystem`](https://pixijs.download/v8.23.0/docs/accessibility.AccessibilitySystem.html) is not available in a Web Worker. It requires the main thread where the DOM is accessible.
+> The [`AccessibilitySystem`](https://pixijs.download/v8.24.0/docs/accessibility.AccessibilitySystem.html) is not available in a Web Worker. It requires the main thread where the DOM is accessible.
 
 ## Enabling the system
 
@@ -20,7 +20,7 @@ Accessibility is an opt-in module to keep the default bundle small. Import it be
 import 'pixi.js/accessibility';
 ```
 
-PixiJS automatically installs the [`AccessibilitySystem`](https://pixijs.download/v8.23.0/docs/accessibility.AccessibilitySystem.html) onto your renderer.
+PixiJS automatically installs the [`AccessibilitySystem`](https://pixijs.download/v8.24.0/docs/accessibility.AccessibilitySystem.html) onto your renderer.
 
 ## Basic usage
 
@@ -115,6 +115,6 @@ await app.init({
 
 ## API reference
 
-- [`AccessibilitySystem`](https://pixijs.download/v8.23.0/docs/accessibility.AccessibilitySystem.html)
-- [`AccessibleOptions`](https://pixijs.download/v8.23.0/docs/accessibility.AccessibleOptions.html)
-- [`AccessibilityOptions`](https://pixijs.download/v8.23.0/docs/accessibility.AccessibilityOptions.html)
+- [`AccessibilitySystem`](https://pixijs.download/v8.24.0/docs/accessibility.AccessibilitySystem.html)
+- [`AccessibleOptions`](https://pixijs.download/v8.24.0/docs/accessibility.AccessibleOptions.html)
+- [`AccessibilityOptions`](https://pixijs.download/v8.24.0/docs/accessibility.AccessibilityOptions.html)

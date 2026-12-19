@@ -165,6 +165,6 @@ For more advanced usage, including setting cache options and handling dynamic co
 
 ## API reference
 
-- [`Container`](https://pixijs.download/v8.23.0/docs/scene.Container.html)
-- [`ContainerOptions`](https://pixijs.download/v8.23.0/docs/scene.ContainerOptions.html)
-- [`RenderContainer`](https://pixijs.download/v8.23.0/docs/scene.RenderContainer.html)
+- [`Container`](https://pixijs.download/v8.24.0/docs/scene.Container.html)
+- [`ContainerOptions`](https://pixijs.download/v8.24.0/docs/scene.ContainerOptions.html)
+- [`RenderContainer`](https://pixijs.download/v8.24.0/docs/scene.RenderContainer.html)

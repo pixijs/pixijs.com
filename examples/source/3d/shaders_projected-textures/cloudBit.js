@@ -15,9 +15,9 @@ export const cloudBit = {
     fragment: {
       material: /* wgsl */ `
 let cloudWorldUV = input.vPosition.xz * material.cloudScale;
-let cloudUV = mix(input.vUV, cloudWorldUV, material.worldProjection)
+let projectedUV = mix(cloudUV, cloudWorldUV, material.worldProjection)
   + vec2<f32>(material.cloudOffset, 0.0);
-let cloudMask = sampleCloud(cloudUV).r;
+let cloudMask = sampleCloud(projectedUV).r;
 albedo *= 1.0 - cloudMask * material.cloudStrength;
 `,
     },
@@ -26,9 +26,9 @@ albedo *= 1.0 - cloudMask * material.cloudStrength;
     fragment: {
       material: /* glsl */ `
 vec2 cloudWorldUV = vPosition.xz * material.cloudScale;
-vec2 cloudUV = mix(vUV, cloudWorldUV, material.worldProjection)
+vec2 projectedUV = mix(cloudUV, cloudWorldUV, material.worldProjection)
   + vec2(material.cloudOffset, 0.0);
-float cloudMask = sampleCloud(cloudUV).r;
+float cloudMask = sampleCloud(projectedUV).r;
 albedo *= 1.0 - cloudMask * material.cloudStrength;
 `,
     },

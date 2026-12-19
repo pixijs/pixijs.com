@@ -78,8 +78,8 @@ export function createBottle({ material, parent }) {
 /**
  * The fence of bars, white and sky in turn from the left, so the bottle stands in front of a sky, a white and a sky
  *
- * They're slots of one batch, in the shadow pass too: a draw per clay colour on WebGPU, and one for the whole fence on
- * WebGL.
+ * They're slots of one batch: a draw per clay colour in the opaque pass, and one for the whole fence in the shadow
+ * pass.
  */
 export function createBars({ parent }) {
   const geometry = roundedBox(BARS.side, BARS.height, BARS.side, BARS.edge);

@@ -224,13 +224,13 @@ These extension types are for specialized use cases. Most applications won't nee
 
 ## Related documentation
 
-- See [`ExtensionType`](https://pixijs.download/v8.23.0/docs/extensions.ExtensionType.html) for all extension types
-- See [`ExtensionFormatLoose`](https://pixijs.download/v8.23.0/docs/extensions.ExtensionFormatLoose.html) for extension metadata format
-- See [`extensions`](https://pixijs.download/v8.23.0/docs/extensions.extensions.html) for the extension registry
-- See [`Application`](https://pixijs.download/v8.23.0/docs/app.Application.html) for application plugins
-- See [`Assets`](https://pixijs.download/v8.23.0/docs/assets.Assets.html) for the asset loading system
-- See [`Renderer`](https://pixijs.download/v8.23.0/docs/rendering.Renderer.html) for rendering extensions
-- See [`RendererLoader`](https://pixijs.download/v8.23.0/docs/rendering.RendererLoader.html) for the renderer loader interface
-- See [`LoaderParser`](https://pixijs.download/v8.23.0/docs/assets.LoaderParser.html) for asset loader interface
-- See [`ResolveURLParser`](https://pixijs.download/v8.23.0/docs/assets.ResolveURLParser.html) for URL resolution interface
-- See [`CacheParser`](https://pixijs.download/v8.23.0/docs/assets.CacheParser.html) for cache parser interface
+- See [`ExtensionType`](https://pixijs.download/v8.24.0/docs/extensions.ExtensionType.html) for all extension types
+- See [`ExtensionFormatLoose`](https://pixijs.download/v8.24.0/docs/extensions.ExtensionFormatLoose.html) for extension metadata format
+- See [`extensions`](https://pixijs.download/v8.24.0/docs/extensions.extensions.html) for the extension registry
+- See [`Application`](https://pixijs.download/v8.24.0/docs/app.Application.html) for application plugins
+- See [`Assets`](https://pixijs.download/v8.24.0/docs/assets.Assets.html) for the asset loading system
+- See [`Renderer`](https://pixijs.download/v8.24.0/docs/rendering.Renderer.html) for rendering extensions
+- See [`RendererLoader`](https://pixijs.download/v8.24.0/docs/rendering.RendererLoader.html) for the renderer loader interface
+- See [`LoaderParser`](https://pixijs.download/v8.24.0/docs/assets.LoaderParser.html) for asset loader interface
+- See [`ResolveURLParser`](https://pixijs.download/v8.24.0/docs/assets.ResolveURLParser.html) for URL resolution interface
+- See [`CacheParser`](https://pixijs.download/v8.24.0/docs/assets.CacheParser.html) for cache parser interface

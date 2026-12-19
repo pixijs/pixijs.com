@@ -4,7 +4,7 @@ The GIF module adds animated GIF support to PixiJS. It handles decoding, frame m
 
 ## Loading and displaying a GIF
 
-`Assets.load()` returns a [`GifSource`](https://pixijs.download/v8.23.0/docs/gif.GifSource.html), which holds all decoded frames. Pass it to [`GifSprite`](https://pixijs.download/v8.23.0/docs/gif.GifSprite.html) to display and animate it.
+`Assets.load()` returns a [`GifSource`](https://pixijs.download/v8.24.0/docs/gif.GifSource.html), which holds all decoded frames. Pass it to [`GifSprite`](https://pixijs.download/v8.24.0/docs/gif.GifSprite.html) to display and animate it.
 
 ```ts
 import 'pixi.js/gif'; // Must be imported before loading GIFs
@@ -20,9 +20,9 @@ app.stage.addChild(gif);
 ```
 
 > [!NOTE]
-> GIFs are convenient but decode every frame into a separate texture. For performance-critical animations with many frames, consider using a spritesheet with [`AnimatedSprite`](https://pixijs.download/v8.23.0/docs/scene.AnimatedSprite.html) instead; it uses a single atlas texture and is more GPU-friendly.
+> GIFs are convenient but decode every frame into a separate texture. For performance-critical animations with many frames, consider using a spritesheet with [`AnimatedSprite`](https://pixijs.download/v8.24.0/docs/scene.AnimatedSprite.html) instead; it uses a single atlas texture and is more GPU-friendly.
 
-You can also pass an options object with the source and any [`SpriteOptions`](https://pixijs.download/v8.23.0/docs/scene.SpriteOptions.html):
+You can also pass an options object with the source and any [`SpriteOptions`](https://pixijs.download/v8.24.0/docs/scene.SpriteOptions.html):
 
 ```ts
 const gif = new GifSprite({
@@ -35,7 +35,7 @@ const gif = new GifSprite({
 
 ## Loading options
 
-The asset loader accepts configuration through the `data` property. These options are forwarded to [`GifSource.from`](https://pixijs.download/v8.23.0/docs/gif.GifSource.html#from) and extend `CanvasSourceOptions`.
+The asset loader accepts configuration through the `data` property. These options are forwarded to [`GifSource.from`](https://pixijs.download/v8.24.0/docs/gif.GifSource.html#from) and extend `CanvasSourceOptions`.
 
 ```ts
 import { Assets } from 'pixi.js';
@@ -80,7 +80,7 @@ gif.loop = false;              // stop at the last frame
 
 ## Configuration options
 
-All properties of [`GifSpriteOptions`](https://pixijs.download/v8.23.0/docs/gif.GifSpriteOptions.html):
+All properties of [`GifSpriteOptions`](https://pixijs.download/v8.24.0/docs/gif.GifSpriteOptions.html):
 
 ```ts
 const gif = new GifSprite({
@@ -108,7 +108,7 @@ Set `autoUpdate` to `false` to drive playback yourself by calling `gif.update(ti
 
 ## Cloning and cleanup
 
-`clone()` creates a new [`GifSprite`](https://pixijs.download/v8.23.0/docs/gif.GifSprite.html) sharing the same [`GifSource`](https://pixijs.download/v8.23.0/docs/gif.GifSource.html). The clone copies playback settings but gets its own playback state.
+`clone()` creates a new [`GifSprite`](https://pixijs.download/v8.24.0/docs/gif.GifSprite.html) sharing the same [`GifSource`](https://pixijs.download/v8.24.0/docs/gif.GifSource.html). The clone copies playback settings but gets its own playback state.
 
 ```ts
 const clone = gif.clone();
@@ -126,9 +126,9 @@ await Assets.unload('explosion.gif');
 
 ## API reference
 
-- [`GifSprite`](https://pixijs.download/v8.23.0/docs/gif.GifSprite.html) - animated sprite for GIF playback
-- [`GifSource`](https://pixijs.download/v8.23.0/docs/gif.GifSource.html) - decoded GIF frame data, created by the asset loader or `GifSource.from()`
-- [`GifSpriteOptions`](https://pixijs.download/v8.23.0/docs/gif.GifSpriteOptions.html) - constructor options for GifSprite
-- [`GifAsset`](https://pixijs.download/v8.23.0/docs/gif.GifAsset.html) - asset loader plugin (auto-registered on import)
-- [`GifFrame`](https://pixijs.download/v8.23.0/docs/gif.GifFrame.html) - per-frame data (texture, start/end timing in ms)
-- [`GifBufferOptions`](https://pixijs.download/v8.23.0/docs/gif.GifBufferOptions.html) - options for `GifSource.from()` and the asset loader's `data` field
+- [`GifSprite`](https://pixijs.download/v8.24.0/docs/gif.GifSprite.html) - animated sprite for GIF playback
+- [`GifSource`](https://pixijs.download/v8.24.0/docs/gif.GifSource.html) - decoded GIF frame data, created by the asset loader or `GifSource.from()`
+- [`GifSpriteOptions`](https://pixijs.download/v8.24.0/docs/gif.GifSpriteOptions.html) - constructor options for GifSprite
+- [`GifAsset`](https://pixijs.download/v8.24.0/docs/gif.GifAsset.html) - asset loader plugin (auto-registered on import)
+- [`GifFrame`](https://pixijs.download/v8.24.0/docs/gif.GifFrame.html) - per-frame data (texture, start/end timing in ms)
+- [`GifBufferOptions`](https://pixijs.download/v8.24.0/docs/gif.GifBufferOptions.html) - options for `GifSource.from()` and the asset loader's `data` field

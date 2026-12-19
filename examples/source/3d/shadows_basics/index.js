@@ -91,10 +91,11 @@ stage.key.visible = false;
 view3d.shadowQuality = 'medium';
 view3d.shadowFilter = 'pcf';
 
-// bias moves each depth test back by a share of the map's depth range. At 0 a surface that both casts and receives
-// shadows itself in stripes, shadow acne; too much lifts a contact shadow off its caster's foot, peter-panning. The
-// sphere's lets go from about 0.02 under the sun; under the spot the props' contact shadows fall behind them, out of
-// the camera's sight. The value here is the engine's default, written out so the pane has a number to move.
+// bias moves each depth test back. Under the sun it grows with the box the map covers. Under the spot it's a share of
+// the surface's distance from the light. At 0 a surface that both casts and receives shadows itself in stripes, shadow
+// acne; too much lifts a contact shadow off its caster's foot, peter-panning. The sphere's lets go from about 0.02
+// under the sun; under the spot the props' contact shadows fall behind them, out of the camera's sight. The value here
+// is the engine's default, written out so the pane has a number to move.
 // normalBias pushes the lookup along the surface's normal, scaled by 1 − N·L, so it clears the wall's stripes without
 // moving the shadow but barely moves a face that points at the light. Left unset ('auto' in the pane), the engine
 // sizes it: three texels for a sun, so it follows shadowQuality, and 0.15 world units for a spot.

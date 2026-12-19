@@ -1,6 +1,6 @@
 # Ticker
 
-The [`Ticker`](https://pixijs.download/v8.23.0/docs/ticker.Ticker.html) class executes callbacks on every animation frame. It handles game loops, animations, and any time-based updates with priority ordering and frame rate control.
+The [`Ticker`](https://pixijs.download/v8.24.0/docs/ticker.Ticker.html) class executes callbacks on every animation frame. It handles game loops, animations, and any time-based updates with priority ordering and frame rate control.
 
 ```ts
 import { Ticker } from 'pixi.js';
@@ -143,7 +143,7 @@ ticker.FPS;       // Current frames per second
 
 ## Shared ticker
 
-PixiJS provides a global [`Ticker`](https://pixijs.download/v8.23.0/docs/ticker.Ticker.html) instance at `Ticker.shared`. The [`Application`](https://pixijs.download/v8.23.0/docs/app.Application.html) uses it by default, so most apps won't need to create their own.
+PixiJS provides a global [`Ticker`](https://pixijs.download/v8.24.0/docs/ticker.Ticker.html) instance at `Ticker.shared`. The [`Application`](https://pixijs.download/v8.24.0/docs/app.Application.html) uses it by default, so most apps won't need to create their own.
 
 ```ts
 const shared = Ticker.shared;
@@ -163,7 +163,7 @@ ticker.destroy();          // remove all listeners and release resources
 
 ## API reference
 
-- [`Ticker`](https://pixijs.download/v8.23.0/docs/ticker.Ticker.html)
-- [`TickerCallback`](https://pixijs.download/v8.23.0/docs/ticker.TickerCallback.html)
-- [`UPDATE_PRIORITY`](https://pixijs.download/v8.23.0/docs/ticker.UPDATE_PRIORITY.html)
-- [`TickerPlugin`](https://pixijs.download/v8.23.0/docs/app.TickerPlugin.html)
+- [`Ticker`](https://pixijs.download/v8.24.0/docs/ticker.Ticker.html)
+- [`TickerCallback`](https://pixijs.download/v8.24.0/docs/ticker.TickerCallback.html)
+- [`UPDATE_PRIORITY`](https://pixijs.download/v8.24.0/docs/ticker.UPDATE_PRIORITY.html)
+- [`TickerPlugin`](https://pixijs.download/v8.24.0/docs/app.TickerPlugin.html)

@@ -1,6 +1,6 @@
 # Smooth Graphics
 
-[`SmoothGraphics`](https://pixijs.download/v8.23.0/docs/scene.SmoothGraphics.html) is a [`Graphics`](https://pixijs.download/v8.23.0/docs/scene.Graphics.html) that anti-aliases its edges in the shader. Every edge of a fill or stroke gets about one pixel of coverage, computed from the geometry in render target pixels, so shapes stay smooth without MSAA, at any scale and resolution.
+[`SmoothGraphics`](https://pixijs.download/v8.24.0/docs/scene.SmoothGraphics.html) is a [`Graphics`](https://pixijs.download/v8.24.0/docs/scene.Graphics.html) that anti-aliases its edges in the shader. Every edge of a fill or stroke gets about one pixel of coverage, computed from the geometry in render target pixels, so shapes stay smooth without MSAA, at any scale and resolution.
 
 It has the same drawing API as `Graphics`, so you can switch a `Graphics` to a `SmoothGraphics` without changing the drawing code.
 
@@ -153,14 +153,14 @@ const graphics = new SmoothGraphics()
 app.stage.addChild(graphics);
 ```
 
-Everything `Graphics` draws works the same way: shapes, paths, holes with `cut()`, texture fills and strokes, [`FillGradient`](https://pixijs.download/v8.23.0/docs/scene.FillGradient.html), [`FillPattern`](https://pixijs.download/v8.23.0/docs/scene.FillPattern.html), `graphics.texture()`, stroke caps, joins and alignment, tint, alpha and blend modes.
+Everything `Graphics` draws works the same way: shapes, paths, holes with `cut()`, texture fills and strokes, [`FillGradient`](https://pixijs.download/v8.24.0/docs/scene.FillGradient.html), [`FillPattern`](https://pixijs.download/v8.24.0/docs/scene.FillPattern.html), `graphics.texture()`, stroke caps, joins and alignment, tint, alpha and blend modes.
 
 ## When to use it
 
 Use `SmoothGraphics` when the edges of vector shapes have to look smooth and MSAA can't do it:
 
 - The renderer is created with `antialias: false`, for performance or because MSAA is not available.
-- The shapes are drawn into a [`RenderTexture`](https://pixijs.download/v8.23.0/docs/rendering.RenderTexture.html), through a filter, or with `cacheAsTexture()`: these don't use MSAA by default.
+- The shapes are drawn into a [`RenderTexture`](https://pixijs.download/v8.24.0/docs/rendering.RenderTexture.html), through a filter, or with `cacheAsTexture()`: these don't use MSAA by default.
 - The scene has thin lines, or is zoomed in and out, and MSAA's few samples per pixel leave visible steps.
 
 `Graphics` is cheaper to build and to move, so keep it for shapes that don't need smooth edges, or when MSAA (`antialias: true`) already looks good enough.
@@ -177,7 +177,7 @@ graphics.scale.set(5); // the circle grows, its stroke stays 2 pixels wide
 
 ## Dashed lines
 
-Set a [`DashLineShader`](https://pixijs.download/v8.23.0/docs/scene.DashLineShader.html) as the custom shader of the context to dash its strokes:
+Set a [`DashLineShader`](https://pixijs.download/v8.24.0/docs/scene.DashLineShader.html) as the custom shader of the context to dash its strokes:
 
 ```ts
 import { DashLineShader, SmoothGraphics } from 'pixi.js';
@@ -200,7 +200,7 @@ dashes.gap = 10;
 
 ## A context can't be shared with Graphics
 
-`Graphics` and `SmoothGraphics` build different geometry and store it on the [`GraphicsContext`](https://pixijs.download/v8.23.0/docs/scene.GraphicsContext.html), so one context can't be drawn by both: one of them can render blank. No error is thrown. To draw the same shapes with both, give one a copy:
+`Graphics` and `SmoothGraphics` build different geometry and store it on the [`GraphicsContext`](https://pixijs.download/v8.24.0/docs/scene.GraphicsContext.html), so one context can't be drawn by both: one of them can render blank. No error is thrown. To draw the same shapes with both, give one a copy:
 
 ```ts
 const context = new GraphicsContext().star(0, 0, 5, 50).fill(0xffcc00);
@@ -235,8 +235,8 @@ As with `Graphics`, don't clear and redraw a context every frame if you can swap
 
 ## API reference
 
-- [`SmoothGraphics`](https://pixijs.download/v8.23.0/docs/scene.SmoothGraphics.html)
-- [`DashLineShader`](https://pixijs.download/v8.23.0/docs/scene.DashLineShader.html)
-- [`DashLineShaderOptions`](https://pixijs.download/v8.23.0/docs/scene.DashLineShaderOptions.html)
-- [`Graphics`](https://pixijs.download/v8.23.0/docs/scene.Graphics.html)
-- [`GraphicsContext`](https://pixijs.download/v8.23.0/docs/scene.GraphicsContext.html)
+- [`SmoothGraphics`](https://pixijs.download/v8.24.0/docs/scene.SmoothGraphics.html)
+- [`DashLineShader`](https://pixijs.download/v8.24.0/docs/scene.DashLineShader.html)
+- [`DashLineShaderOptions`](https://pixijs.download/v8.24.0/docs/scene.DashLineShaderOptions.html)
+- [`Graphics`](https://pixijs.download/v8.24.0/docs/scene.Graphics.html)
+- [`GraphicsContext`](https://pixijs.download/v8.24.0/docs/scene.GraphicsContext.html)

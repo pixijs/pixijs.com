@@ -8,11 +8,11 @@ This guide covers the objects available, how transforms work, and common operati
 
 ### Containers
 
-[`Container`](https://pixijs.download/v8.23.0/docs/scene.Container.html) is the **base class** for all scene objects in v8 (replacing the old `DisplayObject`).
+[`Container`](https://pixijs.download/v8.24.0/docs/scene.Container.html) is the **base class** for all scene objects in v8 (replacing the old `DisplayObject`).
 
 - Can have children.
 - Commonly used to group objects and apply transformations (position, scale, rotation) to the group.
-- [`ParticleContainer`](https://pixijs.download/v8.23.0/docs/scene.ParticleContainer.html) is an optimized container for particle systems.
+- [`ParticleContainer`](https://pixijs.download/v8.24.0/docs/scene.ParticleContainer.html) is an optimized container for particle systems.
 
 ```ts
 const group = new Container();
@@ -24,18 +24,18 @@ group.addChild(spriteB);
 
 These are the visual objects you add to containers. In v8, **only containers should have children**; the objects below are "leaf nodes" that render content but shouldn't contain other objects.
 
-- [`Sprite`](https://pixijs.download/v8.23.0/docs/scene.Sprite.html) - Image display
-- [`AnimatedSprite`](https://pixijs.download/v8.23.0/docs/scene.AnimatedSprite.html) - Sprite animation
-- [`TilingSprite`](https://pixijs.download/v8.23.0/docs/scene.TilingSprite.html) - Repeating texture patterns
-- [`NineSliceSprite`](https://pixijs.download/v8.23.0/docs/scene.NineSliceSprite.html) - Scalable UI elements
-- [`Text`](https://pixijs.download/v8.23.0/docs/scene.Text.html) - Canvas-based text rendering
-- [`HTMLText`](https://pixijs.download/v8.23.0/docs/scene.HTMLText.html) - HTML/CSS-based text
-- [`BitmapText`](https://pixijs.download/v8.23.0/docs/scene.BitmapText.html) - High-performance bitmap fonts
-- [`Graphics`](https://pixijs.download/v8.23.0/docs/scene.Graphics.html) - Vector shape drawing
-- [`Mesh`](https://pixijs.download/v8.23.0/docs/scene.Mesh.html) - Custom vertex-based rendering
-  - [`MeshSimple`](https://pixijs.download/v8.23.0/docs/scene.MeshSimple.html) - Basic mesh with convenient constructor
-  - [`MeshPlane`](https://pixijs.download/v8.23.0/docs/scene.MeshPlane.html) - Deformable textured plane
-  - [`MeshRope`](https://pixijs.download/v8.23.0/docs/scene.MeshRope.html) - Rope-like curved mesh
+- [`Sprite`](https://pixijs.download/v8.24.0/docs/scene.Sprite.html) - Image display
+- [`AnimatedSprite`](https://pixijs.download/v8.24.0/docs/scene.AnimatedSprite.html) - Sprite animation
+- [`TilingSprite`](https://pixijs.download/v8.24.0/docs/scene.TilingSprite.html) - Repeating texture patterns
+- [`NineSliceSprite`](https://pixijs.download/v8.24.0/docs/scene.NineSliceSprite.html) - Scalable UI elements
+- [`Text`](https://pixijs.download/v8.24.0/docs/scene.Text.html) - Canvas-based text rendering
+- [`HTMLText`](https://pixijs.download/v8.24.0/docs/scene.HTMLText.html) - HTML/CSS-based text
+- [`BitmapText`](https://pixijs.download/v8.24.0/docs/scene.BitmapText.html) - High-performance bitmap fonts
+- [`Graphics`](https://pixijs.download/v8.24.0/docs/scene.Graphics.html) - Vector shape drawing
+- [`Mesh`](https://pixijs.download/v8.24.0/docs/scene.Mesh.html) - Custom vertex-based rendering
+  - [`MeshSimple`](https://pixijs.download/v8.24.0/docs/scene.MeshSimple.html) - Basic mesh with convenient constructor
+  - [`MeshPlane`](https://pixijs.download/v8.24.0/docs/scene.MeshPlane.html) - Deformable textured plane
+  - [`MeshRope`](https://pixijs.download/v8.24.0/docs/scene.MeshRope.html) - Rope-like curved mesh
 
 Adding children to a leaf node won't cause a runtime error, but you may encounter unexpected rendering behavior. If nesting is required, wrap leaf nodes in a `Container`.
 
@@ -295,13 +295,13 @@ container.onRender = null;
 
 ## API reference
 
-- [`Container`](https://pixijs.download/v8.23.0/docs/scene.Container.html)
-- [`ParticleContainer`](https://pixijs.download/v8.23.0/docs/scene.ParticleContainer.html)
-- [`Sprite`](https://pixijs.download/v8.23.0/docs/scene.Sprite.html)
-- [`TilingSprite`](https://pixijs.download/v8.23.0/docs/scene.TilingSprite.html)
-- [`NineSliceSprite`](https://pixijs.download/v8.23.0/docs/scene.NineSliceSprite.html)
-- [`Graphics`](https://pixijs.download/v8.23.0/docs/scene.Graphics.html)
-- [`Mesh`](https://pixijs.download/v8.23.0/docs/scene.Mesh.html)
-- [`Text`](https://pixijs.download/v8.23.0/docs/scene.Text.html)
-- [`BitmapText`](https://pixijs.download/v8.23.0/docs/scene.BitmapText.html)
-- [`HTMLText`](https://pixijs.download/v8.23.0/docs/scene.HTMLText.html)
+- [`Container`](https://pixijs.download/v8.24.0/docs/scene.Container.html)
+- [`ParticleContainer`](https://pixijs.download/v8.24.0/docs/scene.ParticleContainer.html)
+- [`Sprite`](https://pixijs.download/v8.24.0/docs/scene.Sprite.html)
+- [`TilingSprite`](https://pixijs.download/v8.24.0/docs/scene.TilingSprite.html)
+- [`NineSliceSprite`](https://pixijs.download/v8.24.0/docs/scene.NineSliceSprite.html)
+- [`Graphics`](https://pixijs.download/v8.24.0/docs/scene.Graphics.html)
+- [`Mesh`](https://pixijs.download/v8.24.0/docs/scene.Mesh.html)
+- [`Text`](https://pixijs.download/v8.24.0/docs/scene.Text.html)
+- [`BitmapText`](https://pixijs.download/v8.24.0/docs/scene.BitmapText.html)
+- [`HTMLText`](https://pixijs.download/v8.24.0/docs/scene.HTMLText.html)

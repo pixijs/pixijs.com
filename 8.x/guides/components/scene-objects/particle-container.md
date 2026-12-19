@@ -121,5 +121,5 @@ group.addChild(particleContainer); // every particle renders at half alpha with 
 
 ## API reference
 
-- [`ParticleContainer`](https://pixijs.download/v8.23.0/docs/scene.ParticleContainer.html)
-- [`Particle`](https://pixijs.download/v8.23.0/docs/scene.Particle.html)
+- [`ParticleContainer`](https://pixijs.download/v8.24.0/docs/scene.ParticleContainer.html)
+- [`Particle`](https://pixijs.download/v8.24.0/docs/scene.Particle.html)

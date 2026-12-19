@@ -88,4 +88,4 @@ Each setter triggers a geometry update to reflect the changes.
 
 ## API reference
 
-- [`NineSliceSprite`](https://pixijs.download/v8.23.0/docs/scene.NineSliceSprite.html)
+- [`NineSliceSprite`](https://pixijs.download/v8.24.0/docs/scene.NineSliceSprite.html)

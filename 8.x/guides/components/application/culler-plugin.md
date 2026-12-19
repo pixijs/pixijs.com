@@ -1,6 +1,6 @@
 # Culler Plugin
 
-The [`CullerPlugin`](https://pixijs.download/v8.23.0/docs/app.CullerPlugin.html) improves performance by skipping offscreen objects during rendering. It checks whether each container (and its children) intersects the visible screen area. Objects outside the view are marked as hidden ("culled"), so the renderer skips them entirely. This reduces draw calls and update overhead.
+The [`CullerPlugin`](https://pixijs.download/v8.24.0/docs/app.CullerPlugin.html) improves performance by skipping offscreen objects during rendering. It checks whether each container (and its children) intersects the visible screen area. Objects outside the view are marked as hidden ("culled"), so the renderer skips them entirely. This reduces draw calls and update overhead.
 
 PixiJS does not enable this plugin by default. You must register it manually with the `extensions` system.
 
@@ -101,5 +101,5 @@ renderer.render({ container: stage });
 
 ## API reference
 
-- [`CullerPlugin`](https://pixijs.download/v8.23.0/docs/app.CullerPlugin.html)
-- [`Culler`](https://pixijs.download/v8.23.0/docs/scene.Culler.html)
+- [`CullerPlugin`](https://pixijs.download/v8.24.0/docs/app.CullerPlugin.html)
+- [`Culler`](https://pixijs.download/v8.24.0/docs/scene.Culler.html)

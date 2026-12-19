@@ -1,6 +1,6 @@
 # Graphics
 
-[`Graphics`](https://pixijs.download/v8.23.0/docs/scene.Graphics.html) renders shapes such as rectangles, circles, stars, and custom polygons. You can combine multiple primitives into complex shapes, and it supports gradients, textures, and masks.
+[`Graphics`](https://pixijs.download/v8.24.0/docs/scene.Graphics.html) renders shapes such as rectangles, circles, stars, and custom polygons. You can combine multiple primitives into complex shapes, and it supports gradients, textures, and masks.
 
 ```ts
 import { Graphics } from 'pixi.js';
@@ -131,7 +131,7 @@ This means you can build, reuse, and transform `Graphics` objects freely without
 
 ## Smooth edges without MSAA
 
-`Graphics` relies on MSAA (`antialias: true`) for smooth edges. [`SmoothGraphics`](https://pixijs.download/v8.23.0/docs/scene.SmoothGraphics.html) has the same API and anti-aliases its edges in the shader instead, which also works without MSAA, in render textures and with thin lines. See [Smooth Graphics](https://pixijs.com/8.x/guides/components/scene-objects/graphics/graphics-smooth.md).
+`Graphics` relies on MSAA (`antialias: true`) for smooth edges. [`SmoothGraphics`](https://pixijs.download/v8.24.0/docs/scene.SmoothGraphics.html) has the same API and anti-aliases its edges in the shader instead, which also works without MSAA, in render textures and with thin lines. See [Smooth Graphics](https://pixijs.com/8.x/guides/components/scene-objects/graphics/graphics-smooth.md).
 
 ## Performance guidelines
 
@@ -152,8 +152,8 @@ This means you can build, reuse, and transform `Graphics` objects freely without
 
 ## API reference
 
-- [`Graphics`](https://pixijs.download/v8.23.0/docs/scene.Graphics.html)
-- [`GraphicsContext`](https://pixijs.download/v8.23.0/docs/scene.GraphicsContext.html)
-- [`SmoothGraphics`](https://pixijs.download/v8.23.0/docs/scene.SmoothGraphics.html)
-- [`FillStyle`](https://pixijs.download/v8.23.0/docs/scene.FillStyle.html)
-- [`StrokeStyle`](https://pixijs.download/v8.23.0/docs/scene.StrokeStyle.html)
+- [`Graphics`](https://pixijs.download/v8.24.0/docs/scene.Graphics.html)
+- [`GraphicsContext`](https://pixijs.download/v8.24.0/docs/scene.GraphicsContext.html)
+- [`SmoothGraphics`](https://pixijs.download/v8.24.0/docs/scene.SmoothGraphics.html)
+- [`FillStyle`](https://pixijs.download/v8.24.0/docs/scene.FillStyle.html)
+- [`StrokeStyle`](https://pixijs.download/v8.24.0/docs/scene.StrokeStyle.html)

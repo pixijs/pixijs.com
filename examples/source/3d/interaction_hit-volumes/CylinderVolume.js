@@ -2,7 +2,7 @@
  * A hit shape of your own: an upright cylinder round the node's local y axis, as an `IHitVolume3D`
  *
  * The picker moves the ray into the node's space before it calls `raycast`, so the maths never sees the node's
- * position, turn or scale. One analytic test fits a round mesh exactly, where `'geometry'` would test every triangle.
+ * position, turn or scale. One analytic test fits a round mesh exactly, where `'geometry'` would search the triangles.
  */
 
 /** Below this a ray counts as parallel to the wall or the caps, which it then can't cross */

@@ -1,6 +1,6 @@
 # HTML Source
 
-The HTML source module renders DOM elements into textures. [`HTMLSource`](https://pixijs.download/v8.23.0/docs/rendering.HTMLSource.html) mirrors a live element into the GPU every time the browser repaints it, so forms stay editable, links stay clickable, and CSS animations keep running. [`ElementImageSource`](https://pixijs.download/v8.23.0/docs/rendering.ElementImageSource.html) wraps a frozen snapshot that never changes. HTML source support is not included in the base `pixi.js` import; you must import from `pixi.js/html-source`.
+The HTML source module renders DOM elements into textures. [`HTMLSource`](https://pixijs.download/v8.24.0/docs/rendering.HTMLSource.html) mirrors a live element into the GPU every time the browser repaints it, so forms stay editable, links stay clickable, and CSS animations keep running. [`ElementImageSource`](https://pixijs.download/v8.24.0/docs/rendering.ElementImageSource.html) wraps a frozen snapshot that never changes. HTML source support is not included in the base `pixi.js` import; you must import from `pixi.js/html-source`.
 
 > [!WARNING]
 > This module is **experimental**. It relies on the HTML-in-Canvas API, which Chrome turns on by default from Chrome 157. Earlier Chrome versions need the origin trial or a browser flag, and other browsers don't support it yet. Without it, the texture uploader throws on the first render. The API may change between minor releases.
@@ -111,7 +111,7 @@ app.ticker.add(() => {
 
 ## Options
 
-All [`TextureSourceOptions`](https://pixijs.download/v8.23.0/docs/rendering.TextureSourceOptions.html) apply. `resource` is required.
+All [`TextureSourceOptions`](https://pixijs.download/v8.24.0/docs/rendering.TextureSourceOptions.html) apply. `resource` is required.
 
 ```ts
 const source = new HTMLSource({
@@ -131,7 +131,7 @@ HTMLSource.defaultOptions.autoUpdate = false;
 
 ## Snapshots with ElementImageSource
 
-`captureElementImage()` freezes an element's current pixels into an immutable [`ElementImage`](https://pixijs.download/v8.23.0/docs/rendering.ElementImage.html). Wrap it in an [`ElementImageSource`](https://pixijs.download/v8.23.0/docs/rendering.ElementImageSource.html) for a texture that never repaints and can outlive the element. This suits transitions, trails, and "shatter" effects.
+`captureElementImage()` freezes an element's current pixels into an immutable [`ElementImage`](https://pixijs.download/v8.24.0/docs/rendering.ElementImage.html). Wrap it in an [`ElementImageSource`](https://pixijs.download/v8.24.0/docs/rendering.ElementImageSource.html) for a texture that never repaints and can outlive the element. This suits transitions, trails, and "shatter" effects.
 
 ```ts
 import { Sprite } from 'pixi.js';
@@ -178,9 +178,9 @@ source.destroy();
 
 ## API reference
 
-- [`HTMLSource`](https://pixijs.download/v8.23.0/docs/rendering.HTMLSource.html) - live element texture source
-- [`HTMLSourceOptions`](https://pixijs.download/v8.23.0/docs/rendering.HTMLSourceOptions.html) - constructor options for HTMLSource
-- [`ElementImageSource`](https://pixijs.download/v8.23.0/docs/rendering.ElementImageSource.html) - immutable snapshot texture source
-- [`ElementImageSourceOptions`](https://pixijs.download/v8.23.0/docs/rendering.ElementImageSourceOptions.html) - constructor options for ElementImageSource
-- [`HTMLSourceCanvas`](https://pixijs.download/v8.23.0/docs/rendering.HTMLSourceCanvas.html) - canvas type with the experimental `requestPaint`, `captureElementImage`, and `updateElementGeometry` members
-- [`ElementImage`](https://pixijs.download/v8.23.0/docs/rendering.ElementImage.html) - snapshot returned by `captureElementImage()`
+- [`HTMLSource`](https://pixijs.download/v8.24.0/docs/rendering.HTMLSource.html) - live element texture source
+- [`HTMLSourceOptions`](https://pixijs.download/v8.24.0/docs/rendering.HTMLSourceOptions.html) - constructor options for HTMLSource
+- [`ElementImageSource`](https://pixijs.download/v8.24.0/docs/rendering.ElementImageSource.html) - immutable snapshot texture source
+- [`ElementImageSourceOptions`](https://pixijs.download/v8.24.0/docs/rendering.ElementImageSourceOptions.html) - constructor options for ElementImageSource
+- [`HTMLSourceCanvas`](https://pixijs.download/v8.24.0/docs/rendering.HTMLSourceCanvas.html) - canvas type with the experimental `requestPaint`, `captureElementImage`, and `updateElementGeometry` members
+- [`ElementImage`](https://pixijs.download/v8.24.0/docs/rendering.ElementImage.html) - snapshot returned by `captureElementImage()`

@@ -228,13 +228,13 @@ console.log(p.magnitude()); // 5
 
 ## API reference
 
-- [`Matrix`](https://pixijs.download/v8.23.0/docs/maths.Matrix.html)
-- [`Point`](https://pixijs.download/v8.23.0/docs/maths.Point.html)
-- [`ObservablePoint`](https://pixijs.download/v8.23.0/docs/maths.ObservablePoint.html)
-- [`Rectangle`](https://pixijs.download/v8.23.0/docs/maths.Rectangle.html)
-- [`Circle`](https://pixijs.download/v8.23.0/docs/maths.Circle.html)
-- [`Ellipse`](https://pixijs.download/v8.23.0/docs/maths.Ellipse.html)
-- [`Polygon`](https://pixijs.download/v8.23.0/docs/maths.Polygon.html)
-- [`RoundedRectangle`](https://pixijs.download/v8.23.0/docs/maths.RoundedRectangle.html)
-- [`Triangle`](https://pixijs.download/v8.23.0/docs/maths.Triangle.html)
-- [`Transform`](https://pixijs.download/v8.23.0/docs/utils.Transform.html)
+- [`Matrix`](https://pixijs.download/v8.24.0/docs/maths.Matrix.html)
+- [`Point`](https://pixijs.download/v8.24.0/docs/maths.Point.html)
+- [`ObservablePoint`](https://pixijs.download/v8.24.0/docs/maths.ObservablePoint.html)
+- [`Rectangle`](https://pixijs.download/v8.24.0/docs/maths.Rectangle.html)
+- [`Circle`](https://pixijs.download/v8.24.0/docs/maths.Circle.html)
+- [`Ellipse`](https://pixijs.download/v8.24.0/docs/maths.Ellipse.html)
+- [`Polygon`](https://pixijs.download/v8.24.0/docs/maths.Polygon.html)
+- [`RoundedRectangle`](https://pixijs.download/v8.24.0/docs/maths.RoundedRectangle.html)
+- [`Triangle`](https://pixijs.download/v8.24.0/docs/maths.Triangle.html)
+- [`Transform`](https://pixijs.download/v8.24.0/docs/utils.Transform.html)

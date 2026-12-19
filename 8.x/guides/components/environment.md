@@ -48,7 +48,7 @@ postMessage({ canvas }, [canvas]);
 
 ## Custom environment
 
-You can create custom adapters for non-standard environments like Node.js or headless testing frameworks. The adapter must satisfy the full [`Adapter`](https://pixijs.download/v8.23.0/docs/environment.Adapter.html) interface:
+You can create custom adapters for non-standard environments like Node.js or headless testing frameworks. The adapter must satisfy the full [`Adapter`](https://pixijs.download/v8.24.0/docs/environment.Adapter.html) interface:
 
 ```typescript
 import { DOMAdapter } from 'pixi.js';
@@ -83,8 +83,8 @@ You only need to call `DOMAdapter.set()` when using a custom adapter. Browser an
 
 ## API reference
 
-- [`Adapter`](https://pixijs.download/v8.23.0/docs/environment.Adapter.html) - The interface all adapters must satisfy
-- [`BrowserAdapter`](https://pixijs.download/v8.23.0/docs/environment.BrowserAdapter.html) - Default browser adapter
-- [`WebWorkerAdapter`](https://pixijs.download/v8.23.0/docs/environment.WebWorkerAdapter.html) - Web Worker adapter using `OffscreenCanvas`
-- [`DOMAdapter`](https://pixijs.download/v8.23.0/docs/environment.DOMAdapter.html) - Getter/setter for the active adapter
-- [`ICanvas`](https://pixijs.download/v8.23.0/docs/environment.ICanvas.html) - Canvas abstraction used across environments
+- [`Adapter`](https://pixijs.download/v8.24.0/docs/environment.Adapter.html) - The interface all adapters must satisfy
+- [`BrowserAdapter`](https://pixijs.download/v8.24.0/docs/environment.BrowserAdapter.html) - Default browser adapter
+- [`WebWorkerAdapter`](https://pixijs.download/v8.24.0/docs/environment.WebWorkerAdapter.html) - Web Worker adapter using `OffscreenCanvas`
+- [`DOMAdapter`](https://pixijs.download/v8.24.0/docs/environment.DOMAdapter.html) - Getter/setter for the active adapter
+- [`ICanvas`](https://pixijs.download/v8.24.0/docs/environment.ICanvas.html) - Canvas abstraction used across environments

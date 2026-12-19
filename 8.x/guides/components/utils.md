@@ -82,9 +82,9 @@ const dir = path.dirname('assets/image.png'); // 'assets'
 
 ## Related Documentation
 
-- See [`isWebGLSupported`](https://pixijs.download/v8.23.0/docs/utils.isWebGLSupported.html) for WebGL detection
-- See [`isWebGPUSupported`](https://pixijs.download/v8.23.0/docs/utils.isWebGPUSupported.html) for WebGPU detection
-- See [`isMobile`](https://pixijs.download/v8.23.0/docs/utils.isMobile.html) for mobile device detection
-- See [`path`](https://pixijs.download/v8.23.0/docs/utils.path.html) for path utilities
+- See [`isWebGLSupported`](https://pixijs.download/v8.24.0/docs/utils.isWebGLSupported.html) for WebGL detection
+- See [`isWebGPUSupported`](https://pixijs.download/v8.24.0/docs/utils.isWebGPUSupported.html) for WebGPU detection
+- See [`isMobile`](https://pixijs.download/v8.24.0/docs/utils.isMobile.html) for mobile device detection
+- See [`path`](https://pixijs.download/v8.24.0/docs/utils.path.html) for path utilities
 
 For detailed implementation requirements and advanced usage, refer to the API documentation of individual utilities.

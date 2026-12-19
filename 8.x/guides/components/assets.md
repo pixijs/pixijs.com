@@ -1,6 +1,6 @@
 # Assets
 
-The [`Assets`](https://pixijs.download/v8.23.0/docs/assets.Assets.html) singleton is how you load images, spritesheets, fonts, and other resources in PixiJS. It's Promise-based, caches results automatically, and picks the best file format for the user's device. Most PixiJS projects use `Assets.load()` as their first step after creating an `Application`.
+The [`Assets`](https://pixijs.download/v8.24.0/docs/assets.Assets.html) singleton is how you load images, spritesheets, fonts, and other resources in PixiJS. It's Promise-based, caches results automatically, and picks the best file format for the user's device. Most PixiJS projects use `Assets.load()` as their first step after creating an `Application`.
 
 ```ts
 import { Assets, Texture } from 'pixi.js';
@@ -18,18 +18,18 @@ const assets = await Assets.load(['bunny.png', 'spritesheet.json', 'font.ttf']);
 
 ## Supported file types
 
-| Type                | Extensions                                                       | Loaders                                                               |
-| ------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------- |
-| Textures            | `.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.avif`, `.svg`        | [`loadTextures`](https://pixijs.download/v8.23.0/docs/assets.loadTextures.html), [`loadSvg`](https://pixijs.download/v8.23.0/docs/assets.loadSvg.html)                                 |
-| Video Textures      | `.mp4`, `.m4v`, `.webm`, `.ogg`, `.ogv`, `.h264`, `.avi`, `.mov` | [`loadVideoTextures`](https://pixijs.download/v8.23.0/docs/assets.loadVideoTextures.html)                                             |
-| Sprite Sheets       | `.json`                                                          | [`spritesheetAsset`](https://pixijs.download/v8.23.0/docs/assets.spritesheetAsset.html)                                              |
-| Bitmap Fonts        | `.fnt`, `.xml`                                                   | [`loadBitmapFont`](https://pixijs.download/v8.23.0/docs/assets.loadBitmapFont.html)                                                |
-| Web Fonts           | `.ttf`, `.otf`, `.woff`, `.woff2`                                | [`loadWebFont`](https://pixijs.download/v8.23.0/docs/assets.loadWebFont.html)                                                   |
-| JSON                | `.json`                                                          | [`loadJson`](https://pixijs.download/v8.23.0/docs/assets.loadJson.html)                                                      |
-| Text                | `.txt`                                                           | [`loadTxt`](https://pixijs.download/v8.23.0/docs/assets.loadTxt.html)                                                       |
-| Compressed Textures | `.basis`, `.dds`, `.ktx`, `.ktx2`                                | [`loadBasis`](https://pixijs.download/v8.23.0/docs/assets.loadBasis.html), [`loadDDS`](https://pixijs.download/v8.23.0/docs/assets.loadDDS.html), [`loadKTX`](https://pixijs.download/v8.23.0/docs/assets.loadKTX.html), [`loadKTX2`](https://pixijs.download/v8.23.0/docs/assets.loadKTX2.html) |
+| Type                | Extensions                                                       | Loaders                                                                                 |
+| ------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Textures            | `.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.avif`, `.svg`        | [`loadTextures`](https://pixijs.download/v8.24.0/docs/assets.loadTextures.html), [`loadSvg`](https://pixijs.download/v8.24.0/docs/assets.loadSvg.html)                                                   |
+| Video Textures      | `.mp4`, `.m4v`, `.webm`, `.ogg`, `.ogv`, `.h264`, `.avi`, `.mov` | [`loadVideoTextures`](https://pixijs.download/v8.24.0/docs/assets.loadVideoTextures.html)                                                               |
+| Sprite Sheets       | `.json`                                                          | [`spritesheetAsset`](https://pixijs.download/v8.24.0/docs/assets.spritesheetAsset.html)                                                                |
+| Bitmap Fonts        | `.fnt`, `.xml`                                                   | [`loadBitmapFont`](https://pixijs.download/v8.24.0/docs/assets.loadBitmapFont.html)                                                                  |
+| Web Fonts           | `.ttf`, `.otf`, `.woff`, `.woff2`                                | [`loadWebFont`](https://pixijs.download/v8.24.0/docs/assets.loadWebFont.html)                                                                     |
+| JSON                | `.json`                                                          | [`loadJson`](https://pixijs.download/v8.24.0/docs/assets.loadJson.html)                                                                        |
+| Text                | `.txt`                                                           | [`loadTxt`](https://pixijs.download/v8.24.0/docs/assets.loadTxt.html)                                                                         |
+| Compressed Textures | `.astc`, `.basis`, `.dds`, `.ktx`, `.ktx2`                       | [`loadASTC`](https://pixijs.download/v8.24.0/docs/assets.loadASTC.html), [`loadBasis`](https://pixijs.download/v8.24.0/docs/assets.loadBasis.html), [`loadDDS`](https://pixijs.download/v8.24.0/docs/assets.loadDDS.html), [`loadKTX`](https://pixijs.download/v8.24.0/docs/assets.loadKTX.html), [`loadKTX2`](https://pixijs.download/v8.24.0/docs/assets.loadKTX2.html) |
 
-You can add custom parsers for additional formats via [`LoaderParser`](https://pixijs.download/v8.23.0/docs/assets.LoaderParser.html).
+You can add custom parsers for additional formats via [`LoaderParser`](https://pixijs.download/v8.24.0/docs/assets.LoaderParser.html).
 
 ---
 
@@ -199,7 +199,7 @@ await Assets.init({
 | Option                | Type                          | Description                                                |
 | --------------------- | ----------------------------- | ---------------------------------------------------------- |
 | `basePath`            | `string`                      | Prefix applied to all relative asset paths (e.g. for CDNs) |
-| `defaultSearchParams` | `string \| Record<string, any>` | Default URL parameters to append to all asset requests   |
+| `defaultSearchParams` | `string \| Record<string, any>` | Default URL parameters to append to all asset requests, except `data:` and `blob:` URLs |
 | `skipDetections`      | `boolean`                     | Skip environment detection parsers for assets              |
 | `manifest`            | `AssetsManifest`              | A descriptor of named asset bundles and their contents     |
 | `preferences`         | `AssetsPreferences`           | Format and resolution preferences for loading              |
@@ -239,12 +239,12 @@ Assets.reset();
 
 ## API reference
 
-- [`Assets`](https://pixijs.download/v8.23.0/docs/assets.Assets.html)
-- [`AssetsManifest`](https://pixijs.download/v8.23.0/docs/assets.AssetsManifest.html)
-- [`LoaderParser`](https://pixijs.download/v8.23.0/docs/assets.LoaderParser.html)
-- [`CacheParser`](https://pixijs.download/v8.23.0/docs/assets.CacheParser.html)
-- [`BackgroundLoader`](https://pixijs.download/v8.23.0/docs/assets.BackgroundLoader.html)
-- [`Texture`](https://pixijs.download/v8.23.0/docs/rendering.Texture.html)
-- [`Spritesheet`](https://pixijs.download/v8.23.0/docs/assets.Spritesheet.html)
-- [`loadTextures`](https://pixijs.download/v8.23.0/docs/assets.loadTextures.html)
-- [`loadWebFont`](https://pixijs.download/v8.23.0/docs/assets.loadWebFont.html)
+- [`Assets`](https://pixijs.download/v8.24.0/docs/assets.Assets.html)
+- [`AssetsManifest`](https://pixijs.download/v8.24.0/docs/assets.AssetsManifest.html)
+- [`LoaderParser`](https://pixijs.download/v8.24.0/docs/assets.LoaderParser.html)
+- [`CacheParser`](https://pixijs.download/v8.24.0/docs/assets.CacheParser.html)
+- [`BackgroundLoader`](https://pixijs.download/v8.24.0/docs/assets.BackgroundLoader.html)
+- [`Texture`](https://pixijs.download/v8.24.0/docs/rendering.Texture.html)
+- [`Spritesheet`](https://pixijs.download/v8.24.0/docs/assets.Spritesheet.html)
+- [`loadTextures`](https://pixijs.download/v8.24.0/docs/assets.loadTextures.html)
+- [`loadWebFont`](https://pixijs.download/v8.24.0/docs/assets.loadWebFont.html)

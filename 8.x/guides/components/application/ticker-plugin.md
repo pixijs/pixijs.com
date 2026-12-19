@@ -1,6 +1,6 @@
 # Ticker Plugin
 
-The [`TickerPlugin`](https://pixijs.download/v8.23.0/docs/app.TickerPlugin.html) provides a built-in update loop for your PixiJS [`Application`](https://pixijs.download/v8.23.0/docs/app.Application.html). It calls `.render()` once per animation frame by default and integrates with PixiJS's [`Ticker`](https://pixijs.download/v8.23.0/docs/ticker.Ticker.html) system for frame-based control.
+The [`TickerPlugin`](https://pixijs.download/v8.24.0/docs/app.TickerPlugin.html) provides a built-in update loop for your PixiJS [`Application`](https://pixijs.download/v8.24.0/docs/app.Application.html). It calls `.render()` once per animation frame by default and integrates with PixiJS's [`Ticker`](https://pixijs.download/v8.24.0/docs/ticker.Ticker.html) system for frame-based control.
 
 PixiJS includes this plugin automatically when you initialize an `Application`. You can also opt out and add it manually.
 
@@ -117,7 +117,7 @@ app.ticker.addOnce(() => {
 
 ### Priority-based execution
 
-Control the order callbacks run in using [`UPDATE_PRIORITY`](https://pixijs.download/v8.23.0/docs/ticker.UPDATE_PRIORITY.html):
+Control the order callbacks run in using [`UPDATE_PRIORITY`](https://pixijs.download/v8.24.0/docs/ticker.UPDATE_PRIORITY.html):
 
 ```ts
 import { UPDATE_PRIORITY } from 'pixi.js';
@@ -135,7 +135,7 @@ app.ticker.add(
 
 ## API reference
 
-- [`TickerPlugin`](https://pixijs.download/v8.23.0/docs/app.TickerPlugin.html)
-- [`TickerPluginOptions`](https://pixijs.download/v8.23.0/docs/app.TickerPluginOptions.html)
-- [`Ticker`](https://pixijs.download/v8.23.0/docs/ticker.Ticker.html)
-- [`UPDATE_PRIORITY`](https://pixijs.download/v8.23.0/docs/ticker.UPDATE_PRIORITY.html)
+- [`TickerPlugin`](https://pixijs.download/v8.24.0/docs/app.TickerPlugin.html)
+- [`TickerPluginOptions`](https://pixijs.download/v8.24.0/docs/app.TickerPluginOptions.html)
+- [`Ticker`](https://pixijs.download/v8.24.0/docs/ticker.Ticker.html)
+- [`UPDATE_PRIORITY`](https://pixijs.download/v8.24.0/docs/ticker.UPDATE_PRIORITY.html)

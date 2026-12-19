@@ -136,8 +136,8 @@ export class SkeletonHelper extends Helper {
 
   /**
    * Draws the bones leaving joint `node`, or its stub, in `color` and 1.6 times as wide; `null` restores them. Throws
-   * for a node that isn't a joint or isn't in `root`'s subtree. The rig stays one run, so it's still one draw on WebGL;
-   * WebGPU draws a run once per change of colour along the depth order, and as one only past 16.
+   * for a node that isn't a joint or isn't in `root`'s subtree. The rig stays one run, which draws once per change of
+   * colour along the depth order, and as one draw only past 16.
    */
   highlight(node, color) {
     const joint = this._joint(node);

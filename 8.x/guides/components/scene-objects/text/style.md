@@ -109,9 +109,9 @@ style.dropShadow.color = '#ff0000'; // Change shadow color
 
 ## API reference
 
-- [`TextStyle`](https://pixijs.download/v8.23.0/docs/text.TextStyle.html)
-- [`Text`](https://pixijs.download/v8.23.0/docs/scene.Text.html)
-- [`BitmapText`](https://pixijs.download/v8.23.0/docs/scene.BitmapText.html)
-- [`HTMLText`](https://pixijs.download/v8.23.0/docs/scene.HTMLText.html)
-- [`FillStyle`](https://pixijs.download/v8.23.0/docs/scene.FillStyle.html)
-- [`StrokeStyle`](https://pixijs.download/v8.23.0/docs/scene.StrokeStyle.html)
+- [`TextStyle`](https://pixijs.download/v8.24.0/docs/text.TextStyle.html)
+- [`Text`](https://pixijs.download/v8.24.0/docs/scene.Text.html)
+- [`BitmapText`](https://pixijs.download/v8.24.0/docs/scene.BitmapText.html)
+- [`HTMLText`](https://pixijs.download/v8.24.0/docs/scene.HTMLText.html)
+- [`FillStyle`](https://pixijs.download/v8.24.0/docs/scene.FillStyle.html)
+- [`StrokeStyle`](https://pixijs.download/v8.24.0/docs/scene.StrokeStyle.html)

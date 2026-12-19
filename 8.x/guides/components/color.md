@@ -19,7 +19,7 @@ sprite.tint = red; // Works directly with a Color instance
 
 ## Color formats
 
-PixiJS supports a wide range of color formats through the [`ColorSource`](https://pixijs.download/v8.23.0/docs/color.ColorSource.html) type:
+PixiJS supports a wide range of color formats through the [`ColorSource`](https://pixijs.download/v8.24.0/docs/color.ColorSource.html) type:
 
 ```ts
 import { Color } from 'pixi.js';
@@ -184,5 +184,5 @@ Color.isColorLike('not-a-color');     // false
 
 ## API reference
 
-- [`Color`](https://pixijs.download/v8.23.0/docs/color.Color.html) for the full API
-- [`ColorSource`](https://pixijs.download/v8.23.0/docs/color.ColorSource.html) for all supported color formats
+- [`Color`](https://pixijs.download/v8.24.0/docs/color.Color.html) for the full API
+- [`ColorSource`](https://pixijs.download/v8.24.0/docs/color.ColorSource.html) for all supported color formats

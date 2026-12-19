@@ -148,11 +148,11 @@ const mesh = new PerspectiveMesh({
 
 ## API reference
 
-- [`Mesh`](https://pixijs.download/v8.23.0/docs/scene.Mesh.html)
-- [`MeshGeometry`](https://pixijs.download/v8.23.0/docs/scene.MeshGeometry.html)
-- [`MeshSimple`](https://pixijs.download/v8.23.0/docs/scene.MeshSimple.html)
-- [`MeshRope`](https://pixijs.download/v8.23.0/docs/scene.MeshRope.html)
-- [`MeshPlane`](https://pixijs.download/v8.23.0/docs/scene.MeshPlane.html)
-- [`PerspectiveMesh`](https://pixijs.download/v8.23.0/docs/scene.PerspectiveMesh.html)
-- [`Shader`](https://pixijs.download/v8.23.0/docs/rendering.Shader.html)
-- [`Texture`](https://pixijs.download/v8.23.0/docs/rendering.Texture.html)
+- [`Mesh`](https://pixijs.download/v8.24.0/docs/scene.Mesh.html)
+- [`MeshGeometry`](https://pixijs.download/v8.24.0/docs/scene.MeshGeometry.html)
+- [`MeshSimple`](https://pixijs.download/v8.24.0/docs/scene.MeshSimple.html)
+- [`MeshRope`](https://pixijs.download/v8.24.0/docs/scene.MeshRope.html)
+- [`MeshPlane`](https://pixijs.download/v8.24.0/docs/scene.MeshPlane.html)
+- [`PerspectiveMesh`](https://pixijs.download/v8.24.0/docs/scene.PerspectiveMesh.html)
+- [`Shader`](https://pixijs.download/v8.24.0/docs/rendering.Shader.html)
+- [`Texture`](https://pixijs.download/v8.24.0/docs/rendering.Texture.html)

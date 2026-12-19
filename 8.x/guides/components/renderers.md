@@ -69,7 +69,7 @@ renderer.render({
 });
 ```
 
-The `container` property is the scene root to draw. `target` is a separate property that specifies a render destination (e.g., a [`RenderTexture`](https://pixijs.download/v8.23.0/docs/rendering.RenderTexture.html)).
+The `container` property is the scene root to draw. `target` is a separate property that specifies a render destination (e.g., a [`RenderTexture`](https://pixijs.download/v8.24.0/docs/rendering.RenderTexture.html)).
 
 ## Resizing the renderer
 
@@ -110,7 +110,7 @@ renderer.render({
 });
 ```
 
-If your `target` is a [`Texture`](https://pixijs.download/v8.23.0/docs/rendering.Texture.html) with a `frame` (e.g. an atlas sub-texture), that frame is interpreted in **mip 0** pixel space and is scaled/clamped when rendering to `mipLevel > 0`.
+If your `target` is a [`Texture`](https://pixijs.download/v8.24.0/docs/rendering.Texture.html) with a `frame` (e.g. an atlas sub-texture), that frame is interpreted in **mip 0** pixel space and is scaled/clamped when rendering to `mipLevel > 0`.
 
 ## Rendering to layers and slices (advanced)
 
@@ -142,7 +142,7 @@ renderer.render({
 
 ## Render targets (advanced)
 
-Every texture you render to gets a [`RenderTarget`](https://pixijs.download/v8.23.0/docs/rendering.RenderTarget.html) behind the scenes. Create one yourself when you need multiple color attachments, an explicit depth or stencil texture, or per-attachment load and store behavior.
+Every texture you render to gets a [`RenderTarget`](https://pixijs.download/v8.24.0/docs/rendering.RenderTarget.html) behind the scenes. Create one yourself when you need multiple color attachments, an explicit depth or stencil texture, or per-attachment load and store behavior.
 
 ```ts
 import { RenderTarget, TextureSource } from 'pixi.js';
@@ -350,11 +350,13 @@ Pass an array to `executeBundle` to replay several bundles in one call. A bundle
 
 ### Antialiasing on WebGPU
 
-On a tile-based GPU (every phone GPU and Apple silicon, reported by `renderer.device.extensions.tileBased`), antialiased targets never write their multisample colour buffer to memory. Only the resolved image is kept. When a pass reopens a target, for example a filter popping back onto its parent or a render with `clear: false`, PixiJS copies the resolved image back into the multisample buffer before drawing. This saves bandwidth on every frame, and the multisample buffer may not be allocated at all where the browser supports `GPUTextureUsage.TRANSIENT_ATTACHMENT`. You don't need to set anything.
+On a tile-based GPU (every phone GPU and Apple silicon, reported by `renderer.device.extensions.tileBased`), antialiased targets never write their multisample colour buffer to memory. Only the resolved image is kept. When a pass reopens a target, for example a filter popping back onto its parent or a render with `clear: false`, PixiJS copies the resolved image back into the multisample buffer before drawing. This saves bandwidth on every frame, and the multisample buffer may not be allocated at all where the browser supports `GPUTextureUsage.TRANSIENT_ATTACHMENT`.
 
 Restoring writes the resolved colour into every sample, so antialiased edges that meet exactly across a reopen, such as two shapes drawn by separate `clear: false` renders, can show a faint seam. On an antialiased canvas, a frame that starts without clearing (`clearBeforeRender: false`, or a first `render` with `clear: false`) starts from an empty canvas rather than the previous frame, as it already does without antialiasing.
 
 Other GPUs (Intel, NVIDIA, AMD) keep multisample buffers in video memory, where storing them and loading them back on a reopen is cheaper than restoring, so PixiJS does that there.
+
+PixiJS judges this from `adapter.info.vendor`. A browser may leave that empty, and PixiJS then stores and loads, which is always correct. If you ship on hardware you know is tile-based and you've measured that restoring is faster there, pass `tileBasedGpu: true` to the renderer. `tileBasedGpu: false` forces store and load.
 
 The multisample depth/stencil buffer is kept by default, because masks need it across a reopen. A render texture that is drawn in a single pass and never reopened can discard it too, along with its colour buffer on GPUs that aren't tile-based:
 
@@ -374,7 +376,7 @@ await app.init({ preference: 'webgpu', antialias: true, transient: true });
 
 ### Device loss
 
-When the browser reports the GPU device as lost (a GPU process crash, for example), the WebGPU renderer requests a new device and rebuilds textures, buffers, pipelines, and bind groups on the next render. You do not need to handle it yourself, with one exception: a render bundle recorded on the old device fails `renderer.encoder.isBundleValid(bundle)` and must be re-recorded. A device you hand in through the `gpu` option is neither restored nor destroyed by PixiJS. The WebGL renderer restores itself the same way after `webglcontextrestored`.
+When the browser reports the GPU device as lost (a GPU process crash, for example), the WebGPU renderer requests a new device and rebuilds textures, buffers, pipelines, and bind groups on the next render. You do not need to handle it yourself, with two exceptions. A render bundle recorded on the old device fails `renderer.encoder.isBundleValid(bundle)` and must be re-recorded. Bytes written with `renderer.buffer.write()` or `renderer.buffer.copy()` live only on the GPU, so the rebuilt buffer starts from its `data`, or from zeros if it has none. Write them again on the renderer's `contextChange`. A device you hand in through the `gpu` option is neither restored nor destroyed by PixiJS. The WebGL renderer restores itself the same way after `webglcontextrestored`, and bytes from `write()` or `copy()` need writing again there too.
 
 ## Resetting state
 
@@ -408,18 +410,18 @@ This removes all `EventEmitter` listeners attached to the renderer and nullifies
 
 ## API reference
 
-- [`AbstractRenderer`](https://pixijs.download/v8.23.0/docs/rendering.AbstractRenderer.html)
-- [`WebGLRenderer`](https://pixijs.download/v8.23.0/docs/rendering.WebGLRenderer.html)
-- [`WebGPURenderer`](https://pixijs.download/v8.23.0/docs/rendering.WebGPURenderer.html)
-- [`CanvasRenderer`](https://pixijs.download/v8.23.0/docs/rendering.CanvasRenderer.html)
-- [`autoDetectRenderer`](https://pixijs.download/v8.23.0/docs/rendering.autoDetectRenderer.html)
-- [`ExtractSystem`](https://pixijs.download/v8.23.0/docs/rendering.ExtractSystem.html)
-- [`GenerateTextureSystem`](https://pixijs.download/v8.23.0/docs/rendering.GenerateTextureSystem.html)
-- [`RenderTexture`](https://pixijs.download/v8.23.0/docs/rendering.RenderTexture.html)
-- [`Texture`](https://pixijs.download/v8.23.0/docs/rendering.Texture.html)
-- [`RenderTarget`](https://pixijs.download/v8.23.0/docs/rendering.RenderTarget.html)
-- [`RenderTargetSystem`](https://pixijs.download/v8.23.0/docs/rendering.RenderTargetSystem.html)
-- [`TextureView`](https://pixijs.download/v8.23.0/docs/rendering.TextureView.html)
-- [`ShaderOverrides`](https://pixijs.download/v8.23.0/docs/rendering.ShaderOverrides.html)
-- [`GpuEncoderSystem`](https://pixijs.download/v8.23.0/docs/rendering.GpuEncoderSystem.html)
-- [`RenderBundle`](https://pixijs.download/v8.23.0/docs/rendering.RenderBundle.html)
+- [`AbstractRenderer`](https://pixijs.download/v8.24.0/docs/rendering.AbstractRenderer.html)
+- [`WebGLRenderer`](https://pixijs.download/v8.24.0/docs/rendering.WebGLRenderer.html)
+- [`WebGPURenderer`](https://pixijs.download/v8.24.0/docs/rendering.WebGPURenderer.html)
+- [`CanvasRenderer`](https://pixijs.download/v8.24.0/docs/rendering.CanvasRenderer.html)
+- [`autoDetectRenderer`](https://pixijs.download/v8.24.0/docs/rendering.autoDetectRenderer.html)
+- [`ExtractSystem`](https://pixijs.download/v8.24.0/docs/rendering.ExtractSystem.html)
+- [`GenerateTextureSystem`](https://pixijs.download/v8.24.0/docs/rendering.GenerateTextureSystem.html)
+- [`RenderTexture`](https://pixijs.download/v8.24.0/docs/rendering.RenderTexture.html)
+- [`Texture`](https://pixijs.download/v8.24.0/docs/rendering.Texture.html)
+- [`RenderTarget`](https://pixijs.download/v8.24.0/docs/rendering.RenderTarget.html)
+- [`RenderTargetSystem`](https://pixijs.download/v8.24.0/docs/rendering.RenderTargetSystem.html)
+- [`TextureView`](https://pixijs.download/v8.24.0/docs/rendering.TextureView.html)
+- [`ShaderOverrides`](https://pixijs.download/v8.24.0/docs/rendering.ShaderOverrides.html)
+- [`GpuEncoderSystem`](https://pixijs.download/v8.24.0/docs/rendering.GpuEncoderSystem.html)
+- [`RenderBundle`](https://pixijs.download/v8.24.0/docs/rendering.RenderBundle.html)

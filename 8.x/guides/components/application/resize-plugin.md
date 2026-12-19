@@ -1,6 +1,6 @@
 # Resize Plugin
 
-The [`ResizePlugin`](https://pixijs.download/v8.23.0/docs/app.ResizePlugin.html) auto-resizes PixiJS applications. It listens to window or element resize events and adjusts the renderer to match.
+The [`ResizePlugin`](https://pixijs.download/v8.24.0/docs/app.ResizePlugin.html) auto-resizes PixiJS applications. It listens to window or element resize events and adjusts the renderer to match.
 
 Useful for:
 
@@ -8,7 +8,7 @@ Useful for:
 - Fitting to container elements
 - Handling layout changes without manual resize calls
 
-PixiJS includes this plugin by default when initializing an [`Application`](https://pixijs.download/v8.23.0/docs/app.Application.html). You can also register it manually for custom setups.
+PixiJS includes this plugin by default when initializing an [`Application`](https://pixijs.download/v8.24.0/docs/app.Application.html). You can also register it manually for custom setups.
 
 ---
 
@@ -86,5 +86,5 @@ When the `resizeTo` target is `window`, the plugin reads `innerWidth` and `inner
 
 ## API reference
 
-- [`ResizePlugin`](https://pixijs.download/v8.23.0/docs/app.ResizePlugin.html)
-- [`ResizePluginOptions`](https://pixijs.download/v8.23.0/docs/app.ResizePluginOptions.html)
+- [`ResizePlugin`](https://pixijs.download/v8.24.0/docs/app.ResizePlugin.html)
+- [`ResizePluginOptions`](https://pixijs.download/v8.24.0/docs/app.ResizePluginOptions.html)

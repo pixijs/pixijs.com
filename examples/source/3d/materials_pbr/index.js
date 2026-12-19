@@ -96,7 +96,7 @@ logo.root.position.y = LOGO_HEIGHT;
 view3d.root.addChild(logo.root);
 
 // A sphere for every step of metallic and roughness, each wearing a Material3D of its own in the logo's colour. They
-// share one geometry and one shader, so they draw back to back: one draw on WebGL, one a sphere on WebGPU.
+// share one geometry and one shader, so they draw back to back: one draw a sphere.
 const sphere = new SphereGeometry({
   radius: SPHERE_RADIUS,
   widthSegments: 48,

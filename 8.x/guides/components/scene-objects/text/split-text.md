@@ -222,8 +222,8 @@ The same performance limitations outlined [here](https://pixijs.com/8.x/guides/c
 
 ## API reference
 
-- [`Text`](https://pixijs.download/v8.23.0/docs/scene.Text.html)
-- [`TextStyle`](https://pixijs.download/v8.23.0/docs/text.TextStyle.html)
-- [`BitmapFont`](https://pixijs.download/v8.23.0/docs/text.BitmapFont.html)
-- [`SplitText`](https://pixijs.download/v8.23.0/docs/text.SplitText.html)
-- [`SplitBitmapText`](https://pixijs.download/v8.23.0/docs/text.SplitBitmapText.html)
+- [`Text`](https://pixijs.download/v8.24.0/docs/scene.Text.html)
+- [`TextStyle`](https://pixijs.download/v8.24.0/docs/text.TextStyle.html)
+- [`BitmapFont`](https://pixijs.download/v8.24.0/docs/text.BitmapFont.html)
+- [`SplitText`](https://pixijs.download/v8.24.0/docs/text.SplitText.html)
+- [`SplitBitmapText`](https://pixijs.download/v8.24.0/docs/text.SplitBitmapText.html)
