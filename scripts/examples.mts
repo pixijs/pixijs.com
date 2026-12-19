@@ -57,7 +57,9 @@ const HEADER = /^(?:\/\/\s*(?:description|dependencies):.*\r?\n)+/;
 const DOC_COMMENT = /^\s*\/\*\*([\s\S]*?)\*\//;
 const IMPORT =
   /^\s*(?:import|export)\s*(?:[\w$*{},\s]+?\s*from\s*)?['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/gm;
-const ASSET_URL = /https:\/\/pixijs\.com\/(assets\/[^\s'"`)?#]+)/g;
+const ASSET_URL = /https:\/\/pixijs\.com\/(assets\/(?:\$\{[^}]*\}|[^\s'"`)?#])+)/g;
+/** The part of a template literal's URL that's only known when the example runs */
+const PLACEHOLDER = /\$\{[^}]*\}/g;
 /** GitHub's raw file host, which isn't a CDN; jsDelivr serves the same files */
 const RAW_GITHUB = /^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\//;
 
@@ -504,7 +506,7 @@ function collectAssets(library: Library): Map<string, string> {
 /**
  * Every `<PixiExample>` and gallery link for the library in its docs folders must be one of its examples, and every
  * `https://pixijs.com/assets/` URL in those docs and its examples a file the site serves: one of the library's
- * assets, or a file in `static/` or another library's static folder
+ * assets, or a file in `static/` or another library's static folder. A URL with a `${…}` in it must match at least one.
  */
 function validateReferences(
   library: Library,
@@ -516,6 +518,16 @@ function validateReferences(
   const others = Object.values(LIBRARIES).filter((other) => other.id !== library.id);
   const served = [STATIC_DIR, ...others.map((other) => path.join(ROOT, other.staticDir))];
   const gallery = library.guidesPath.replace('guides/', 'examples');
+  const isServed = (asset: string): boolean => {
+    const glob = asset.replace(PLACEHOLDER, '*');
+
+    if (glob === asset) return assets.has(asset) || served.some((dir) => fs.existsSync(path.join(dir, asset)));
+
+    return (
+      [...assets.keys()].some((file) => path.matchesGlob(file, glob)) ||
+      served.some((dir) => fs.globSync(glob, { cwd: dir }).length > 0)
+    );
+  };
   const galleryLink = new RegExp(`\\(${gallery.replaceAll('.', '\\.')}/?\\?example=([\\w.-]+)`, 'g');
   const pages = scanDocs
     .flatMap((dir) => fs.globSync(`${dir}/**/*.{md,mdx}`, { cwd: ROOT }))
@@ -531,7 +543,7 @@ function validateReferences(
   ]);
   const urls = [...pages, ...sources].flatMap(([file, text]) =>
     [...text.matchAll(ASSET_URL)]
-      .filter(([, asset]) => !assets.has(asset) && !served.some((dir) => fs.existsSync(path.join(dir, asset))))
+      .filter(([, asset]) => !isServed(asset))
       .map(([url]) => `${file}: ${url} isn't a file the site serves`),
   );
 
